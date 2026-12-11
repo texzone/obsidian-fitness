@@ -1,0 +1,98 @@
+[
+  {
+    "id": "single-arm-seated-cable-row",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/single-arm-seated-cable-row.mp4",
+    "mp4Bytes": 99334,
+    "mp4Sha256": "c11622ead97c08536f7fea9a4c2e4f52e79ab04a8c0ad10b871525d8f6d76d68",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/single-arm-seated-cable-row_thumb.webp",
+    "thumbBytes": 18652,
+    "thumbSha256": "06d698cc59fe3ad9297201580ab934066585d5bb50af990c864f4b13754ff0c4",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "wide-grip-seated-cable-row",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/wide-grip-seated-cable-row.mp4",
+    "mp4Bytes": 96814,
+    "mp4Sha256": "e3b692eb586f482bf4607f934893eb050e556471cdf3a45516882d41feb53820",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/wide-grip-seated-cable-row_thumb.webp",
+    "thumbBytes": 18482,
+    "thumbSha256": "7f255a134cbd440a8221ac51b2e1fafd3af1c48b4ef236bf32d42cb18eaced38",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "high-row-machine",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/high-row-machine.mp4",
+    "mp4Bytes": 152475,
+    "mp4Sha256": "90176356e5e849042019ee852d4020d705d345769c1860edd74cd0e0ed6f6005",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/high-row-machine_thumb.webp",
+    "thumbBytes": 16442,
+    "thumbSha256": "7e0abd89d1f32e03a39609778d7666e4fd67568fa2d7be6c7b6ed2d3a8da5dfa",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "inverted-bodyweight-row",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/inverted-bodyweight-row.mp4",
+    "mp4Bytes": 137290,
+    "mp4Sha256": "a97bc454ceabbf06277f07c9f0cf5e4320913598f18688de5ac21a45617ededd",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/inverted-bodyweight-row_thumb.webp",
+    "thumbBytes": 21420,
+    "thumbSha256": "24932bea5d4cf9b98bab51e5af8de7a9456371366814eb658cab4621ce9d6267",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "dumbbell-shrug",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/dumbbell-shrug.mp4",
+    "mp4Bytes": 66226,
+    "mp4Sha256": "cc54d4c7976ab1a7e996b94016fbd85fbba9735f9f37d7b00af5c584443cb980",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/dumbbell-shrug_thumb.webp",
+    "thumbBytes": 11274,
+    "thumbSha256": "062d1eb473c76aae43e31e991d83dc992c2d411fd4b782060a9f441b2e0ca32f",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "barbell-shrug",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/barbell-shrug.mp4",
+    "mp4Bytes": 96942,
+    "mp4Sha256": "aef751811a5ef97c3677643a98c7b8714362d4a2309aaf75ce7268dba920b00e",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/barbell-shrug_thumb.webp",
+    "thumbBytes": 20372,
+    "thumbSha256": "40e24778e2b6af94040292e9a2bead624289b83f34bcc300faf05037ca1c1804",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "seated-back-extension-machine",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/seated-back-extension-machine.mp4",
+    "mp4Bytes": 106997,
+    "mp4Sha256": "bbfccdade4b317739b3fb4fc89d65abb83ecd5bde3c1496cd68c71ff177d7876",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/seated-back-extension-machine_thumb.webp",
+    "thumbBytes": 13388,
+    "thumbSha256": "8e93b5a84ac444c7ba59dbd439ff5a1a3962a79721c89c7f724ce1b48bdbb6c1",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "barbell-rack-pull",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/barbell-rack-pull.mp4",
+    "mp4Bytes": 136925,
+    "mp4Sha256": "bbccb59713696abc6712a00b3cb60864ac6d6c408a694597726366b44f709762",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/barbell-rack-pull_thumb.webp",
+    "thumbBytes": 19930,
+    "thumbSha256": "7474cbf993a9c6885f3315382ba1ee0f8060ec9208d0d5b121acb808ed367ef2",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  }
+]

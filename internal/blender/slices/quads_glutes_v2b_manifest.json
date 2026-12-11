@@ -1,0 +1,98 @@
+[
+  {
+    "id": "dumbbell-reverse-lunge",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/dumbbell-reverse-lunge.mp4",
+    "mp4Bytes": 129819,
+    "mp4Sha256": "36fcd7772fffb9c973d2b14e26a43d8f7afcffdae75ccacc6f4d8930259873c9",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/dumbbell-reverse-lunge_thumb.webp",
+    "thumbBytes": 10258,
+    "thumbSha256": "328cb8599d17861f96c0646cd35bb99c1cdb81e7be3af4ccc5782031e973c3ea",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "dumbbell-static-split-squat",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/dumbbell-static-split-squat.mp4",
+    "mp4Bytes": 111007,
+    "mp4Sha256": "f76221f167da23290147a22547ef76d6630ecba37131ca6a8864ad6991e16690",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/dumbbell-static-split-squat_thumb.webp",
+    "thumbBytes": 10334,
+    "thumbSha256": "803a2222db4a392f39ce27362a17f54e6f48decee54204b14a2e2d1d4ccb7454",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "smith-machine-split-squat",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/smith-machine-split-squat.mp4",
+    "mp4Bytes": 139421,
+    "mp4Sha256": "e51909aac4338a855184865700c1cb29601cfe80db15f8e986cefef5dbf155d5",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/smith-machine-split-squat_thumb.webp",
+    "thumbBytes": 21056,
+    "thumbSha256": "de8299b625e232079532d251573b21926b35e633b99c18fc74aed8a9d2070834",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "hip-adduction-machine",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/hip-adduction-machine.mp4",
+    "mp4Bytes": 129048,
+    "mp4Sha256": "bb76def770ca9653bf37aee217e77680d9fd8591db627123e0d2b2a39b958024",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/hip-adduction-machine_thumb.webp",
+    "thumbBytes": 17460,
+    "thumbSha256": "6855f35a7a9ac1ca184c91c40d7d411946075975199a4465e057c2a9a4449cde",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "glute-drive-machine",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/glute-drive-machine.mp4",
+    "mp4Bytes": 153539,
+    "mp4Sha256": "7d2d9b0a51eab316faddf99bf3617b1a9ef3914e1c360a042fcb66e59770756f",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/glute-drive-machine_thumb.webp",
+    "thumbBytes": 18850,
+    "thumbSha256": "f5db6be6de6da852bce4716c3711955f38c47995522d58f67fe64f7b8a778d40",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "smith-machine-hip-thrust",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/smith-machine-hip-thrust.mp4",
+    "mp4Bytes": 138798,
+    "mp4Sha256": "7e8db64366825b73dc8ec8640c10208522577018802777f37bc5f978991e8eaf",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/smith-machine-hip-thrust_thumb.webp",
+    "thumbBytes": 20708,
+    "thumbSha256": "a7c31e400bf6abc3bbb26849402f74d3904487211ba854098247a8105f3b4d08",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "dumbbell-glute-bridge",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/dumbbell-glute-bridge.mp4",
+    "mp4Bytes": 117061,
+    "mp4Sha256": "63b4068b6e2f0a1f8fee362bbd1f7687865f0d999784b58e12a35968383b51f0",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/dumbbell-glute-bridge_thumb.webp",
+    "thumbBytes": 11846,
+    "thumbSha256": "71b21ac629f43568b4257f51816b8774b7884a6d2c77fec7bcb9bf98c38125fe",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "cable-hip-abduction",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/cable-hip-abduction.mp4",
+    "mp4Bytes": 96607,
+    "mp4Sha256": "a52d77455963ab0d9ff332975da97dfb39d43fced849c0b1359cfb57d4e42dc0",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/cable-hip-abduction_thumb.webp",
+    "thumbBytes": 16184,
+    "thumbSha256": "b14abcdb4999bc657b3a52f870b91f1315800c033ce137cfb772c55b7d7bb132",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  }
+]

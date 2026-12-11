@@ -1,6 +1,7 @@
 package com.obsidianfit.app.domain
 
 import com.obsidianfit.app.data.local.WorkoutSessionEntity
+import com.obsidianfit.app.data.local.WorkoutSetLogEntity
 import com.obsidianfit.app.data.model.Exercise
 import com.obsidianfit.app.data.model.ExercisePreference
 import com.obsidianfit.app.data.model.MuscleGroupInfo
@@ -21,13 +22,17 @@ class WorkoutSelectionEngineTest {
         muscleGroupId: String = "chest",
         secondary: List<String> = emptyList(),
         pref: ExercisePreference = ExercisePreference.NEUTRAL,
+        equipment: String = "machine",
+        targetMuscle: String? = null,
+        mechanic: String? = null,
+        searchAliases: List<String> = emptyList(),
     ) = Exercise(
         id = id,
         revision = 1,
         name = name,
         muscleGroupId = muscleGroupId,
         secondaryMuscles = secondary,
-        equipment = "machine",
+        equipment = equipment,
         difficulty = "beginner",
         defaultSets = 3,
         repRange = "10-12",
@@ -43,6 +48,9 @@ class WorkoutSelectionEngineTest {
         mediaSha256 = "",
         deprecated = false,
         preference = pref,
+        targetMuscle = targetMuscle,
+        mechanic = mechanic,
+        searchAliases = searchAliases,
     )
 
     @Test
@@ -209,5 +217,136 @@ class WorkoutSelectionEngineTest {
 
         val recommended = recEngine.recommendSplit(splits, statuses, sessions, WeeklyCadence.FOUR_DAY)
         assertEquals("s2", recommended?.id)
+    }
+
+    @Test
+    fun continuingMuscleGroupAllowsRepeatRoundWhileAvoidingBackToBackDuplicateAndBanned() {
+        val engine = WorkoutSelectionEngine(Random(2026))
+        val pool = listOf(
+            makeExercise("ch_1", "Chest Press", muscleGroupId = "chest"),
+            makeExercise("ch_2", "Incline Press", muscleGroupId = "chest"),
+            makeExercise("ch_3", "Banned Fly", muscleGroupId = "chest", pref = ExercisePreference.BANNED),
+        )
+
+        // All non-banned chest exercises already completed in round 1
+        val completedAll = setOf("ch_1", "ch_2")
+
+        // With allowRepeatRound = false, pool is exhausted
+        val stopped = engine.drawNextExercise(
+            allExercises = pool,
+            activeMuscleGroupId = "chest",
+            completedIds = completedAll,
+            skippedIds = emptySet(),
+            lastSessionExerciseIds = emptySet(),
+            isFirstInGroup = false,
+            allowRepeatRound = false,
+        )
+        assertEquals(null, stopped)
+
+        // With allowRepeatRound = true, user can continue indefinitely without repeating last exercise back-to-back or picking banned
+        repeat(50) {
+            val continued = engine.drawNextExercise(
+                allExercises = pool,
+                activeMuscleGroupId = "chest",
+                completedIds = completedAll,
+                skippedIds = emptySet(),
+                lastSessionExerciseIds = emptySet(),
+                isFirstInGroup = false,
+                allowRepeatRound = true,
+                avoidExerciseId = "ch_2",
+            )
+            assertNotNull(continued)
+            assertEquals("ch_1", continued!!.id)
+        }
+    }
+
+    @Test
+    fun recoveryStatusesTrackBonusMuscleGroupsFromSetLogs() {
+        val recEngine = SplitRecommendationEngine()
+        val now = 1_765_400_000_000L
+        val groups = listOf(
+            MuscleGroupInfo("chest", "Chest", "", 3, emptyList()),
+            MuscleGroupInfo("triceps", "Triceps", "", 2, emptyList()),
+            MuscleGroupInfo("core", "Core", "", 3, emptyList()),
+        )
+        val sessions = listOf(
+            WorkoutSessionEntity(
+                sessionId = "sess-bonus",
+                splitName = "Chest & Triceps",
+                group1Id = "chest",
+                group2Id = "triceps",
+                group1TargetCount = 3,
+                group2TargetCount = 2,
+                startedAtMillis = now - 7_200_000L,
+                completedAtMillis = now - 3_600_000L,
+                status = "COMPLETED",
+            )
+        )
+        // User continued into a bonus Core round at the end of Chest & Triceps
+        val logs = listOf(
+            WorkoutSetLogEntity(1L, "sess-bonus", "ab-crunch-machine", "core", 5, 1, 60.0, 15, now - 3_600_000L),
+        )
+        val statuses = recEngine.computeRecoveryStatuses(groups, sessions, now, logs)
+        assertEquals(RecoveryState.FATIGUED, statuses.first { it.muscleGroup.id == "chest" }.state)
+        assertEquals(RecoveryState.FATIGUED, statuses.first { it.muscleGroup.id == "triceps" }.state)
+        assertEquals(RecoveryState.FATIGUED, statuses.first { it.muscleGroup.id == "core" }.state)
+    }
+
+    @Test
+    fun explicitMechanicFieldOverridesNameHeuristicInIsCompound() {
+        val engine = WorkoutSelectionEngine(Random(1))
+        // Name contains "Fly" (normally isolation heuristic), but explicit mechanic = "compound" wins
+        val explicitCompound = makeExercise("custom-1", "Unusual Fly Movement", mechanic = "compound")
+        // Name contains "Press" (normally compound heuristic), but explicit mechanic = "isolation" wins
+        val explicitIsolation = makeExercise("custom-2", "Single-Joint Press", mechanic = "isolation")
+        // Null mechanic falls back to existing heuristic
+        val legacyCompound = makeExercise("legacy-1", "Barbell Bench Press", mechanic = null)
+        val legacyIsolation = makeExercise("legacy-2", "Cable Crossover Fly", mechanic = null)
+
+        assertTrue(engine.isCompound(explicitCompound))
+        assertTrue(!engine.isCompound(explicitIsolation))
+        assertTrue(engine.isCompound(legacyCompound))
+        assertTrue(!engine.isCompound(legacyIsolation))
+    }
+
+    @Test
+    fun smartSwapPrioritizesSameTargetMuscleDifferentEquipmentFirst() {
+        val engine = WorkoutSelectionEngine(Random(55))
+        val pool = listOf(
+            makeExercise("machine-incline", "Incline Machine Press", muscleGroupId = "chest", equipment = "machine", targetMuscle = "upper-chest", mechanic = "compound"),
+            makeExercise("db-incline", "Incline Dumbbell Press", muscleGroupId = "chest", equipment = "dumbbell", targetMuscle = "upper-chest", mechanic = "compound"),
+            makeExercise("cable-flat", "Flat Cable Fly", muscleGroupId = "chest", equipment = "cable", targetMuscle = "mid-chest", mechanic = "isolation"),
+            makeExercise("machine-flat", "Flat Machine Press", muscleGroupId = "chest", equipment = "machine", targetMuscle = "mid-chest", mechanic = "compound"),
+        )
+
+        // Swapping off an occupied upper-chest machine MUST prefer upper-chest dumbbell over mid-chest alternatives
+        repeat(40) {
+            val swapped = engine.drawNextExercise(
+                allExercises = pool,
+                activeMuscleGroupId = "chest",
+                completedIds = emptySet(),
+                skippedIds = setOf("machine-incline"),
+                lastSessionExerciseIds = emptySet(),
+                isFirstInGroup = false,
+                preferredTargetMuscle = "upper-chest",
+                avoidEquipment = "machine",
+            )
+            assertEquals("db-incline", swapped?.id)
+        }
+
+        // If the same-target different-equipment partner is already skipped/completed, cleanly falls back to same muscleGroup
+        val fallback = engine.drawNextExercise(
+            allExercises = pool,
+            activeMuscleGroupId = "chest",
+            completedIds = setOf("db-incline"),
+            skippedIds = setOf("machine-incline"),
+            lastSessionExerciseIds = emptySet(),
+            isFirstInGroup = false,
+            preferredTargetMuscle = "upper-chest",
+            avoidEquipment = "machine",
+        )
+        assertNotNull(fallback)
+        assertEquals("chest", fallback!!.muscleGroupId)
+        assertTrue(fallback.id == "cable-flat" || fallback.id == "machine-flat")
     }
 }

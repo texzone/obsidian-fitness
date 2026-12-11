@@ -30,6 +30,9 @@ interface CatalogDao {
     @Query("SELECT COUNT(*) FROM exercises WHERE deprecated = 0")
     suspend fun countActiveExercises(): Int
 
+    @Query("SELECT COUNT(*) FROM exercises WHERE deprecated = 0 AND targetMuscle != '' AND mechanic != ''")
+    suspend fun countEnrichedExercises(): Int
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertMuscleGroups(items: List<MuscleGroupEntity>)
 
@@ -125,4 +128,16 @@ interface WorkoutLogDao {
             insertSetLogs(logs)
         }
     }
+}
+
+@Dao
+interface ActiveSessionDraftDao {
+    @Query("SELECT * FROM active_session_draft WHERE id = 1 LIMIT 1")
+    suspend fun getDraft(): ActiveSessionDraftEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun saveDraft(draft: ActiveSessionDraftEntity)
+
+    @Query("DELETE FROM active_session_draft")
+    suspend fun clearDraft()
 }

@@ -1,6 +1,8 @@
 # Obsidian Fit
 
-Obsidian Fit is a native Android workout app for a commercial gym. It includes 84 exercises, 3D exercise videos, four workout splits, exercise preferences, set logs, and local workout history.
+Obsidian Fit is a native Android workout app for a commercial gym. App version 1.2.0 includes 200 exercises, 3D exercise videos, four workout splits, exercise preferences, set logs, and local workout history.
+
+The app supports tap-based weight and rep entry, saved workout sessions, a clock-based rest timer, progression suggestions, optional effort feedback, and a workout calendar with session details. The catalog includes target muscles, compound or isolation tags, and search aliases.
 
 [Download the Android APK](https://github.com/texzone/obsidian-fitness/releases/latest)
 
@@ -11,8 +13,10 @@ Android 8.0 or later is required. Download the APK to your phone, open it, and a
 - `internal/android-app/`: Kotlin, Jetpack Compose, Room, and DataStore app source, bundled exercise media, Gradle wrapper, and tests.
 - `catalog.json`: Exercise catalog, workout splits, form cues, and video references.
 - `manifest.json`: Catalog and media paths, versions, byte sizes, and SHA-256 checksums.
-- `media/`: 84 MP4 exercise videos and 84 WebP images.
+- `media/`: 200 MP4 exercise videos and 200 WebP images.
 - `internal/blender/`: Blender scripts and mannequin assets used to produce the exercise media. Some batch scripts retain paths from the original rendering environment.
+- `internal/scripts/lookup-exercise-seed.py`: Text-only exercise metadata lookup helper. Its `--help` option describes usage and cache settings.
+- `LICENSES/`: Third-party metadata notices, also bundled in the APK assets.
 - `docs/`: Workout catalog guide, screenshots, and [release requirements](docs/distribution.md).
 - `fastlane/metadata/android/en-US/`: App description, screenshots, and changelog for future store submissions.
 
@@ -43,4 +47,4 @@ When you change catalog or media files, update the corresponding checksums and b
 
 ## License
 
-Project code uses the existing [Apache License 2.0](LICENSE). Preserve third-party asset notices. The F-Droid preparation notes describe the remaining asset provenance checks.
+Project code uses the existing [Apache License 2.0](LICENSE). See [metadata attribution](LICENSES/README.md) for third-party metadata notices. Preserve third-party asset notices. The F-Droid preparation notes describe the remaining asset provenance checks.

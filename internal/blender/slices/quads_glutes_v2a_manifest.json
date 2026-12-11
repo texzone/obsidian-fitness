@@ -1,0 +1,110 @@
+[
+  {
+    "id": "barbell-back-squat",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/barbell-back-squat.mp4",
+    "mp4Bytes": 148334,
+    "mp4Sha256": "0c0b24723a0be9e51963837876a43d0e10ce362ed54d7a2c50e269a9bea32564",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/barbell-back-squat_thumb.webp",
+    "thumbBytes": 18570,
+    "thumbSha256": "4280a83bbefc899be8a2faa71543bfc31432f81738951758aad53c9fdd7bf1ca",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "barbell-front-squat",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/barbell-front-squat.mp4",
+    "mp4Bytes": 142016,
+    "mp4Sha256": "4d0f385f26195517e1f8df79b09f01e822e788a586f312626b9fc680d53b98d4",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/barbell-front-squat_thumb.webp",
+    "thumbBytes": 18696,
+    "thumbSha256": "f6260764f011f2b3b96f2a575949f11455fa8fed12c047bc54a8345518bedba8",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "pendulum-squat-machine",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/pendulum-squat-machine.mp4",
+    "mp4Bytes": 153317,
+    "mp4Sha256": "b243f610db5b91b49d660324a48d78d2c573fcd6ae8414e037ce25558f6a709f",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/pendulum-squat-machine_thumb.webp",
+    "thumbBytes": 17648,
+    "thumbSha256": "f22f4093b1541dc1ac741cb78df357b5f6a9ca13c4543647897212100cfd2ff7",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "v-squat-machine",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/v-squat-machine.mp4",
+    "mp4Bytes": 185763,
+    "mp4Sha256": "a090617d1c616eae7ac2bdcf4be6a86689937564b6987541fa23698f607d0dec",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/v-squat-machine_thumb.webp",
+    "thumbBytes": 17438,
+    "thumbSha256": "797c7c135af71184e01e3d5095126ba20432f019f0aee6f3e56a4267cddfc18b",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "horizontal-leg-press-machine",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/horizontal-leg-press-machine.mp4",
+    "mp4Bytes": 162082,
+    "mp4Sha256": "762b8907b0f63f27b63a88864606a384b9175e9dd81b2a1fb1dba142629288d7",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/horizontal-leg-press-machine_thumb.webp",
+    "thumbBytes": 19870,
+    "thumbSha256": "3ae87ae1e1eaf3a34c713c023e5b6d5a686bc11bf087dafc677b1d1191f84559",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "single-leg-leg-press",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/single-leg-leg-press.mp4",
+    "mp4Bytes": 117534,
+    "mp4Sha256": "cdef4d31bacd35016b4cdcb688f0e6a3e3f03e1634ae0cce3feec0da1f1e38fe",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/single-leg-leg-press_thumb.webp",
+    "thumbBytes": 20908,
+    "thumbSha256": "8b28dcbc546ae30ae0d914ab16b7e699d965dc6b41475a84a519829a2d374f73",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "single-leg-leg-extension",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/single-leg-leg-extension.mp4",
+    "mp4Bytes": 129491,
+    "mp4Sha256": "5cc72b66c8c96df63d78c3ff42f54129e8611dac88579371b3a4a2e973590e59",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/single-leg-leg-extension_thumb.webp",
+    "thumbBytes": 18844,
+    "thumbSha256": "94bd9a1c2cd6ff9e2d433c54607e161bc7b8e248d10293703504d31d15fbef88",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "heel-elevated-dumbbell-squat",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/heel-elevated-dumbbell-squat.mp4",
+    "mp4Bytes": 112220,
+    "mp4Sha256": "484666088b061bbad4be5842eb55c83d0b2593a5586abb03e83ae9a60aa3fdcd",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/heel-elevated-dumbbell-squat_thumb.webp",
+    "thumbBytes": 10890,
+    "thumbSha256": "b6311840185d13a8d1ab7086a3c23b6ef3c374152858ce520df394430d398e16",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "dumbbell-sumo-squat",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/dumbbell-sumo-squat.mp4",
+    "mp4Bytes": 109985,
+    "mp4Sha256": "adf7cf75689ca174e677bbaa4ce4b612b036b5f678f43adf6b8783f0807c7900",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/dumbbell-sumo-squat_thumb.webp",
+    "thumbBytes": 10682,
+    "thumbSha256": "4112359ac36f98ee5ecae007ed97432ad03debb6a3332e8a8b73bb307002dcb4",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  }
+]

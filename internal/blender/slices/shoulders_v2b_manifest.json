@@ -1,0 +1,98 @@
+[
+  {
+    "id": "cable-upright-row",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/cable-upright-row.mp4",
+    "mp4Bytes": 94170,
+    "mp4Sha256": "7012fd23c83a5e734afc8cba53e51344a6a6ca0df01b8ed08bfb175e3f41f3a1",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/cable-upright-row_thumb.webp",
+    "thumbBytes": 15222,
+    "thumbSha256": "e3dc1b99086214dfd472e45a463989cdb2368186a58bbe2270cc32f054dcb094",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "ez-bar-upright-row",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/ez-bar-upright-row.mp4",
+    "mp4Bytes": 126693,
+    "mp4Sha256": "1a73a1ed2f33ee989d1a1d14e576210c45e93e7a0567c9856b2dc17286c265d8",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/ez-bar-upright-row_thumb.webp",
+    "thumbBytes": 12858,
+    "thumbSha256": "b1abbf668f7db94e08e5b62cb72840eeb5d8f3a46a420e51f7b2c68fd55aecd8",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "chest-supported-incline-rear-delt-fly",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/chest-supported-incline-rear-delt-fly.mp4",
+    "mp4Bytes": 88588,
+    "mp4Sha256": "f73a653abcdac3b837e116798725a580d7e3cafae70ff4bce2b7069a79adaef0",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/chest-supported-incline-rear-delt-fly_thumb.webp",
+    "thumbBytes": 14856,
+    "thumbSha256": "cabd182cb69ece2f38c1783e68a9a8573b976dcc48c0b32bd8c61fc8a96c1b17",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "single-arm-cable-rear-delt-fly",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/single-arm-cable-rear-delt-fly.mp4",
+    "mp4Bytes": 60662,
+    "mp4Sha256": "591f27c32899f79674df8e850be0345802de41d0377e642bef5438205f7b9696",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/single-arm-cable-rear-delt-fly_thumb.webp",
+    "thumbBytes": 15110,
+    "thumbSha256": "1cddc49491aa34a809a6173b2e8bf4ada7449c54d4106cc6625362f4eeba24f9",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "high-cable-rear-delt-fly",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/high-cable-rear-delt-fly.mp4",
+    "mp4Bytes": 74973,
+    "mp4Sha256": "86ad6b59ef76a049dea83b20a84e6475d69c6d9c5760132fa327477e1f36d363",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/high-cable-rear-delt-fly_thumb.webp",
+    "thumbBytes": 15354,
+    "thumbSha256": "3b531020f2790514d7bd4eb26f4ff960e36d646818a62f6bdd14900106cbf9bf",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "cable-y-raise",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/cable-y-raise.mp4",
+    "mp4Bytes": 99927,
+    "mp4Sha256": "af33b0f60230d96117e04a00bd6a52bc7aecce666531f641c70bba44d6b6be26",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/cable-y-raise_thumb.webp",
+    "thumbBytes": 16462,
+    "thumbSha256": "cb117e819526dc5fc8fe7b9cd6661d038318ec82d0b0a034926a8b939aa4e95c",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "dumbbell-upright-row",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/dumbbell-upright-row.mp4",
+    "mp4Bytes": 101770,
+    "mp4Sha256": "b5cd117ec0d44f25e2bc874a6ed3345462bea80579901f208088c7ba696e5240",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/dumbbell-upright-row_thumb.webp",
+    "thumbBytes": 11852,
+    "thumbSha256": "ece6e84b822105c0f27d36a1ed1f80066acc95a4c0d32978da25469d54b0070c",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "cable-shrug",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/cable-shrug.mp4",
+    "mp4Bytes": 80856,
+    "mp4Sha256": "0633174e0cef6c8969719e35db39549b68d7da7dce72d26ffe6cac47459a526a",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/cable-shrug_thumb.webp",
+    "thumbBytes": 17780,
+    "thumbSha256": "d255d7b75b9e78f24373de52e33d66ba117200e403f9de11ce8e80214fab4e59",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  }
+]

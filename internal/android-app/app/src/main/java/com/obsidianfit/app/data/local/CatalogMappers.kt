@@ -91,6 +91,9 @@ object CatalogMappers {
         videoChannel = video?.channel.orEmpty(),
         mediaSha256 = videoSha256.orEmpty(),
         deprecated = deprecated,
+        targetMuscle = targetMuscle.orEmpty(),
+        mechanic = mechanic.orEmpty(),
+        searchAliasesJson = encodeStringList(searchAliases),
     )
 
     fun ExerciseEntity.toDomain(preference: ExercisePreference = ExercisePreference.NEUTRAL): Exercise = Exercise(
@@ -115,5 +118,8 @@ object CatalogMappers {
         mediaSha256 = mediaSha256,
         deprecated = deprecated,
         preference = preference,
+        targetMuscle = targetMuscle.takeIf { it.isNotBlank() },
+        mechanic = mechanic.takeIf { it.isNotBlank() },
+        searchAliases = decodeStringList(searchAliasesJson),
     )
 }

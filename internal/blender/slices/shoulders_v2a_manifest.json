@@ -1,0 +1,98 @@
+[
+  {
+    "id": "standing-barbell-overhead-press",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/standing-barbell-overhead-press.mp4",
+    "mp4Bytes": 117795,
+    "mp4Sha256": "84bb7d77551c406ffa54279d29592027ed2a810add368e653b0ee9317a57266a",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/standing-barbell-overhead-press_thumb.webp",
+    "thumbBytes": 16192,
+    "thumbSha256": "29b479d41778bb261f6ef142b6812da36fd66d6732ce6cf1ce2e0f85f6e71422",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "seated-barbell-overhead-press",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/seated-barbell-overhead-press.mp4",
+    "mp4Bytes": 124780,
+    "mp4Sha256": "0c1b3b6786f8f79433bc37548389e20ccd814e66ccb2e24b46ebbb0cf0de8348",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/seated-barbell-overhead-press_thumb.webp",
+    "thumbBytes": 18174,
+    "thumbSha256": "c8754dc62b26db329e8a8a67221b2f0bfef3c9c27f3125aa4c9ff04a1012296e",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "standing-dumbbell-overhead-press",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/standing-dumbbell-overhead-press.mp4",
+    "mp4Bytes": 84670,
+    "mp4Sha256": "2f9b9d9704c251d11da51236f85672219510ed85aa6ceceaaa696f48505267e9",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/standing-dumbbell-overhead-press_thumb.webp",
+    "thumbBytes": 11210,
+    "thumbSha256": "055acf07da4546cbc206d2c539ff874a86dbb0087e4034b15cd858186d741b8b",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "half-kneeling-landmine-press",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/half-kneeling-landmine-press.mp4",
+    "mp4Bytes": 122307,
+    "mp4Sha256": "e904979c18ce7547dcc93e8adac2d73c80ce40e2d85965ca8e0f5d56cc5d08ca",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/half-kneeling-landmine-press_thumb.webp",
+    "thumbBytes": 15498,
+    "thumbSha256": "05076f919496a23ec9ff9123b45ffda55cf1cca6316fb8b18c8e1793fdd04d53",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "cable-front-raise",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/cable-front-raise.mp4",
+    "mp4Bytes": 99922,
+    "mp4Sha256": "70490db5fc2b7d915af41d156d19aebd0d44b8333bb1ccfcb657d09a5e69eed3",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/cable-front-raise_thumb.webp",
+    "thumbBytes": 17234,
+    "thumbSha256": "36d2290decc49ec85bd2f97225075ff8a9713a65b941dac2e01a46283b0f3a81",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "seated-dumbbell-lateral-raise",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/seated-dumbbell-lateral-raise.mp4",
+    "mp4Bytes": 99627,
+    "mp4Sha256": "58ee42b6e4acec43e0ef2f7d989deb49a1d622e8ae6abdde21a8fa17911e16e7",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/seated-dumbbell-lateral-raise_thumb.webp",
+    "thumbBytes": 14294,
+    "thumbSha256": "95499cbc8121a2b6a921f7a3c0831cae2b31be356eb5e15f71389903922f61ff",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "leaning-dumbbell-lateral-raise",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/leaning-dumbbell-lateral-raise.mp4",
+    "mp4Bytes": 72693,
+    "mp4Sha256": "e830675b483e8764ef0f5ff74dc4f447d60b449dd6c1f2282014b572434758ec",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/leaning-dumbbell-lateral-raise_thumb.webp",
+    "thumbBytes": 14404,
+    "thumbSha256": "ca600c9c55e3b545c3ff4378cb362be470f66230150a123f304e21a994d03b69",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "dual-cable-lateral-raise",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/dual-cable-lateral-raise.mp4",
+    "mp4Bytes": 110892,
+    "mp4Sha256": "1c949fe09888ff14b94c533b729757bc071caaeb0a62bf71bd90749533ff5ddf",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/dual-cable-lateral-raise_thumb.webp",
+    "thumbBytes": 22450,
+    "thumbSha256": "850390663686c67aca2d86974518bc4ac3727620001dd62e8d4ef8afe9839306",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  }
+]

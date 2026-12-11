@@ -1,6 +1,7 @@
 package com.obsidianfit.app.domain
 
 import com.obsidianfit.app.data.local.WorkoutSessionEntity
+import com.obsidianfit.app.data.local.WorkoutSetLogEntity
 import com.obsidianfit.app.data.model.MuscleGroupInfo
 import com.obsidianfit.app.data.model.MuscleRecoveryStatus
 import com.obsidianfit.app.data.model.RecoveryState
@@ -18,18 +19,23 @@ class SplitRecommendationEngine {
         muscleGroups: List<MuscleGroupInfo>,
         completedSessions: List<WorkoutSessionEntity>,
         nowMillis: Long,
+        setLogs: List<WorkoutSetLogEntity> = emptyList(),
     ): List<MuscleRecoveryStatus> {
         val lastTrainedByGroup = mutableMapOf<String, Long>()
+        fun recordGroup(groupId: String, timestamp: Long) {
+            if (groupId.isBlank()) return
+            val prev = lastTrainedByGroup[groupId]
+            if (prev == null || timestamp > prev) {
+                lastTrainedByGroup[groupId] = timestamp
+            }
+        }
         for (session in completedSessions) {
             val completedAt = session.completedAtMillis ?: continue
-            val prev1 = lastTrainedByGroup[session.group1Id]
-            if (prev1 == null || completedAt > prev1) {
-                lastTrainedByGroup[session.group1Id] = completedAt
-            }
-            val prev2 = lastTrainedByGroup[session.group2Id]
-            if (prev2 == null || completedAt > prev2) {
-                lastTrainedByGroup[session.group2Id] = completedAt
-            }
+            recordGroup(session.group1Id, completedAt)
+            recordGroup(session.group2Id, completedAt)
+        }
+        for (log in setLogs) {
+            recordGroup(log.muscleGroupId, log.completedAtMillis)
         }
 
         return muscleGroups.map { group ->

@@ -78,7 +78,10 @@ data class PlannedWorkoutConfig(
     val estimatedMinutes: Int,
     val rationale: String,
     val isRecommended: Boolean = true,
-)
+) {
+    val isSingleMuscleFocus: Boolean
+        get() = block2GroupId.isBlank() || block2Count <= 0
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -93,6 +96,7 @@ fun TodayScreen(
     hasActiveSession: Boolean,
     onSelectSplit: (WorkoutSplit) -> Unit,
     onApplyCustomPair: (group1Id: String, count1: Int, group2Id: String, count2: Int) -> Unit,
+    onSelectSingleMuscle: (groupId: String, count: Int) -> Unit = { _, _ -> },
     onStartWorkout: () -> Unit,
     onResumeWorkout: () -> Unit,
     onOpenUpdates: () -> Unit,
@@ -229,7 +233,11 @@ fun TodayScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             ObsidianPill(
-                                text = if (plannedWorkout.isRecommended) "RECOMMENDED SPLIT" else "CUSTOM PAIR",
+                                text = when {
+                                    plannedWorkout.isSingleMuscleFocus -> "MUSCLE FOCUS"
+                                    plannedWorkout.isRecommended -> "RECOMMENDED SPLIT"
+                                    else -> "CUSTOM PAIR"
+                                },
                                 accentColor = ObsidianColors.Cyan,
                                 filled = true,
                             )
@@ -250,7 +258,7 @@ fun TodayScreen(
 
                         Spacer(modifier = Modifier.height(14.dp))
 
-                        // Dramatic Sequential Flow Headline: BLOCK 1 -> BLOCK 2
+                        // Dramatic Sequential Flow Headline: BLOCK 1 -> BLOCK 2 or SINGLE MUSCLE FOCUS
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier.fillMaxWidth(),
@@ -264,24 +272,36 @@ fun TodayScreen(
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                                contentDescription = "then",
-                                tint = ObsidianColors.Cyan,
-                                modifier = Modifier.size(20.dp),
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(
-                                text = plannedWorkout.block2GroupName.uppercase(),
-                                style = MaterialTheme.typography.headlineMedium.copy(
-                                    color = ObsidianColors.Cyan,
-                                    fontSize = 22.sp,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.weight(1f, fill = false),
-                            )
+                            if (plannedWorkout.isSingleMuscleFocus) {
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    text = "FOCUS",
+                                    style = MaterialTheme.typography.headlineMedium.copy(
+                                        color = ObsidianColors.Cyan,
+                                        fontSize = 22.sp,
+                                    ),
+                                    maxLines = 1,
+                                )
+                            } else {
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                                    contentDescription = "then",
+                                    tint = ObsidianColors.Cyan,
+                                    modifier = Modifier.size(20.dp),
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    text = plannedWorkout.block2GroupName.uppercase(),
+                                    style = MaterialTheme.typography.headlineMedium.copy(
+                                        color = ObsidianColors.Cyan,
+                                        fontSize = 22.sp,
+                                    ),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f, fill = false),
+                                )
+                            }
                         }
 
                         Spacer(modifier = Modifier.height(8.dp))
@@ -293,27 +313,29 @@ fun TodayScreen(
 
                         Spacer(modifier = Modifier.height(16.dp))
 
-                        // Non-Mixing Block 1 -> Block 2 Architecture Preview
+                        // Non-Mixing Block 1 -> Block 2 Architecture Preview (or Single Muscle Focus)
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
                             BlockSummaryBox(
-                                blockLabel = "BLOCK 1 · FIRST",
+                                blockLabel = if (plannedWorkout.isSingleMuscleFocus) "FOCUSED BLOCK · UNLIMITED" else "BLOCK 1 · FIRST",
                                 groupName = plannedWorkout.block1GroupName,
                                 exerciseCount = plannedWorkout.block1Count,
                                 recovery = g1Recovery,
                                 accentColor = ObsidianColors.Cyan,
                                 modifier = Modifier.weight(1f),
                             )
-                            BlockSummaryBox(
-                                blockLabel = "BLOCK 2 · FINISH",
-                                groupName = plannedWorkout.block2GroupName,
-                                exerciseCount = plannedWorkout.block2Count,
-                                recovery = g2Recovery,
-                                accentColor = ObsidianColors.Cobalt,
-                                modifier = Modifier.weight(1f),
-                            )
+                            if (!plannedWorkout.isSingleMuscleFocus) {
+                                BlockSummaryBox(
+                                    blockLabel = "BLOCK 2 · FINISH",
+                                    groupName = plannedWorkout.block2GroupName,
+                                    exerciseCount = plannedWorkout.block2Count,
+                                    recovery = g2Recovery,
+                                    accentColor = ObsidianColors.Cobalt,
+                                    modifier = Modifier.weight(1f),
+                                )
+                            }
                         }
 
                         Spacer(modifier = Modifier.height(18.dp))
@@ -383,7 +405,7 @@ fun TodayScreen(
                 }
             }
 
-            // Muscle Recovery Overview Strip
+            // Muscle Recovery Overview Strip (Tap any muscle group to train or repeat anytime)
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(
@@ -391,10 +413,19 @@ fun TodayScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text(
-                            text = "MUSCLE RECOVERY",
-                            style = ObsidianTextStyles.eyebrow.copy(color = ObsidianColors.TextSecondary),
-                        )
+                        Column {
+                            Text(
+                                text = "MUSCLE RECOVERY",
+                                style = ObsidianTextStyles.eyebrow.copy(color = ObsidianColors.TextSecondary),
+                            )
+                            Text(
+                                text = "Tap any muscle to focus or repeat anytime",
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    fontSize = 11.5.sp,
+                                    color = ObsidianColors.TextTertiary,
+                                ),
+                            )
+                        }
                         Text(
                             text = settings.weeklyCadence.label,
                             style = ObsidianTextStyles.monoLabel,
@@ -404,7 +435,13 @@ fun TodayScreen(
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         items(recoveryStatuses, key = { it.muscleGroup.id }) { status ->
-                            RecoveryRingChip(status = status)
+                            val isSelectedFocus = plannedWorkout?.isSingleMuscleFocus == true &&
+                                plannedWorkout.block1GroupId == status.muscleGroup.id
+                            RecoveryRingChip(
+                                status = status,
+                                selected = isSelectedFocus,
+                                onClick = { onSelectSingleMuscle(status.muscleGroup.id, 3) },
+                            )
                         }
                     }
                 }
@@ -473,6 +510,10 @@ fun TodayScreen(
                     onApplyCustomPair(g1, c1, g2, c2)
                     showSplitSheet = false
                 },
+                onApplySingleMuscle = { g1, c1 ->
+                    onSelectSingleMuscle(g1, c1)
+                    showSplitSheet = false
+                },
             )
         }
     }
@@ -538,11 +579,19 @@ private fun SwitchSplitSheetContent(
     muscleGroups: List<MuscleGroupInfo>,
     onSelectSplit: (WorkoutSplit) -> Unit,
     onApplyCustom: (String, Int, String, Int) -> Unit,
+    onApplySingleMuscle: (String, Int) -> Unit,
 ) {
+    var singleMuscleMode by remember(current) { mutableStateOf(current.isSingleMuscleFocus) }
     var group1Id by remember(current) { mutableStateOf(current.block1GroupId) }
-    var group2Id by remember(current) { mutableStateOf(current.block2GroupId) }
-    var count1 by remember(current) { mutableIntStateOf(current.block1Count) }
-    var count2 by remember(current) { mutableIntStateOf(current.block2Count) }
+    var group2Id by remember(current) {
+        mutableStateOf(
+            current.block2GroupId.ifBlank {
+                muscleGroups.firstOrNull { it.id != current.block1GroupId }?.id.orEmpty()
+            }
+        )
+    }
+    var count1 by remember(current) { mutableIntStateOf(current.block1Count.coerceIn(1, 12)) }
+    var count2 by remember(current) { mutableIntStateOf(current.block2Count.coerceIn(1, 12)) }
 
     Column(
         modifier = Modifier
@@ -610,13 +659,44 @@ private fun SwitchSplitSheetContent(
         Spacer(modifier = Modifier.height(4.dp))
 
         Text(
-            text = "CUSTOM 2-BLOCK PAIR",
+            text = "CUSTOM SEQUENCE",
             style = ObsidianTextStyles.eyebrow,
         )
 
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            listOf(false to "2-Block Pair", true to "Single Muscle Focus").forEach { (isSingle, label) ->
+                val selected = singleMuscleMode == isSingle
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(11.dp))
+                        .background(if (selected) ObsidianColors.Cyan.copy(alpha = 0.16f) else ObsidianColors.Surface2)
+                        .border(
+                            1.dp,
+                            if (selected) ObsidianColors.Cyan else ObsidianColors.HairlineBorder,
+                            RoundedCornerShape(11.dp),
+                        )
+                        .clickable { singleMuscleMode = isSingle }
+                        .padding(vertical = 9.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = label,
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            color = if (selected) ObsidianColors.Cyan else ObsidianColors.TextSecondary,
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                        ),
+                    )
+                }
+            }
+        }
+
         // Block 1 selector + stepper
         CustomBlockSelectorRow(
-            label = "Block 1 (First)",
+            label = if (singleMuscleMode) "Target Muscle Group" else "Block 1 (First)",
             selectedGroupId = group1Id,
             exerciseCount = count1,
             muscleGroups = muscleGroups,
@@ -626,53 +706,55 @@ private fun SwitchSplitSheetContent(
                     group2Id = muscleGroups.firstOrNull { it.id != id }?.id ?: group2Id
                 }
             },
-            onChangeCount = { count1 = it.coerceIn(1, 6) },
+            onChangeCount = { count1 = it.coerceIn(1, 12) },
         )
 
-        // Swap order button
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.Center,
-        ) {
+        if (!singleMuscleMode) {
+            // Swap order button
             Row(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(999.dp))
-                    .background(ObsidianColors.Surface2)
-                    .border(1.dp, ObsidianColors.HairlineBorder, RoundedCornerShape(999.dp))
-                    .clickable {
-                        val tmpG = group1Id
-                        group1Id = group2Id
-                        group2Id = tmpG
-                        val tmpC = count1
-                        count1 = count2
-                        count2 = tmpC
-                    }
-                    .padding(horizontal = 12.dp, vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.Center,
             ) {
-                Icon(
-                    imageVector = Icons.Rounded.SwapHoriz,
-                    contentDescription = "Swap order",
-                    tint = ObsidianColors.Cyan,
-                    modifier = Modifier.size(16.dp),
-                )
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(
-                    text = "Swap Block Order",
-                    style = MaterialTheme.typography.labelMedium.copy(color = ObsidianColors.TextPrimary),
-                )
+                Row(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(ObsidianColors.Surface2)
+                        .border(1.dp, ObsidianColors.HairlineBorder, RoundedCornerShape(999.dp))
+                        .clickable {
+                            val tmpG = group1Id
+                            group1Id = group2Id
+                            group2Id = tmpG
+                            val tmpC = count1
+                            count1 = count2
+                            count2 = tmpC
+                        }
+                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.SwapHoriz,
+                        contentDescription = "Swap order",
+                        tint = ObsidianColors.Cyan,
+                        modifier = Modifier.size(16.dp),
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = "Swap Block Order",
+                        style = MaterialTheme.typography.labelMedium.copy(color = ObsidianColors.TextPrimary),
+                    )
+                }
             }
-        }
 
-        // Block 2 selector + stepper
-        CustomBlockSelectorRow(
-            label = "Block 2 (Second)",
-            selectedGroupId = group2Id,
-            exerciseCount = count2,
-            muscleGroups = muscleGroups.filter { it.id != group1Id },
-            onSelectGroup = { group2Id = it },
-            onChangeCount = { count2 = it.coerceIn(1, 6) },
-        )
+            // Block 2 selector + stepper
+            CustomBlockSelectorRow(
+                label = "Block 2 (Second)",
+                selectedGroupId = group2Id,
+                exerciseCount = count2,
+                muscleGroups = muscleGroups.filter { it.id != group1Id },
+                onSelectGroup = { group2Id = it },
+                onChangeCount = { count2 = it.coerceIn(1, 12) },
+            )
+        }
 
         Box(
             modifier = Modifier
@@ -680,11 +762,17 @@ private fun SwitchSplitSheetContent(
                 .height(48.dp)
                 .clip(RoundedCornerShape(14.dp))
                 .background(ObsidianColors.Cyan)
-                .clickable { onApplyCustom(group1Id, count1, group2Id, count2) },
+                .clickable {
+                    if (singleMuscleMode) {
+                        onApplySingleMuscle(group1Id, count1)
+                    } else {
+                        onApplyCustom(group1Id, count1, group2Id, count2)
+                    }
+                },
             contentAlignment = Alignment.Center,
         ) {
             Text(
-                text = "Apply Custom Sequence",
+                text = if (singleMuscleMode) "Apply Muscle Focus" else "Apply Custom Sequence",
                 style = MaterialTheme.typography.titleMedium.copy(
                     color = Color(0xFF041016),
                     fontWeight = FontWeight.Bold,

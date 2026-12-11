@@ -46,15 +46,55 @@ class CatalogSyncEngine(
     private val json: Json = Json { ignoreUnknownKeys = true },
 ) {
     suspend fun ensureSeedLoaded() = withContext(Dispatchers.IO) {
-        if (catalogDao.countActiveExercises() > 0) return@withContext
+        val activeCount = catalogDao.countActiveExercises()
+        val enrichedCount = catalogDao.countEnrichedExercises()
+        val appliedSeedVersion = settingsStore.getBundledSeedAppliedVersion()
+        if (activeCount > 0 && enrichedCount >= activeCount && appliedSeedVersion >= BUNDLED_CATALOG_VERSION_NUMBER) {
+            return@withContext
+        }
         val raw = context.assets.open("seed_catalog/workout-catalog.json")
             .bufferedReader()
             .use { it.readText() }
         val seed = json.decodeFromString<SeedCatalogDto>(raw)
-        catalogDao.replaceCatalogContent(
-            muscleGroups = seed.muscleGroups.mapIndexed { index, dto -> dto.toEntity(index) },
-            splits = seed.splits.map { it.toEntity() },
-            exercises = seed.exercises.map { it.toEntity() },
+        if (activeCount == 0) {
+            catalogDao.replaceCatalogContent(
+                muscleGroups = seed.muscleGroups.mapIndexed { index, dto -> dto.toEntity(index) },
+                splits = seed.splits.map { it.toEntity() },
+                exercises = seed.exercises.map { it.toEntity() },
+            )
+        } else {
+            // Non-destructive upgrade from v1.0.x / v1.1.0: enrich any v1.0 rows missing metadata
+            // and upsert all newly bundled v2.0.0 exercises without touching user logs,
+            // preferences, or extra user-synced exercises.
+            val existingById = catalogDao.getAllExercises().associateBy { it.id }
+            val merged = seed.exercises.map { dto ->
+                val existing = existingById[dto.id]
+                if (existing != null) {
+                    existing.copy(
+                        targetMuscle = existing.targetMuscle.ifBlank { dto.targetMuscle.orEmpty() },
+                        mechanic = existing.mechanic.ifBlank { dto.mechanic.orEmpty() },
+                        searchAliasesJson = if (existing.searchAliasesJson == "[]" || existing.searchAliasesJson.isBlank()) {
+                            com.obsidianfit.app.data.local.CatalogMappers.encodeStringList(dto.searchAliases)
+                        } else {
+                            existing.searchAliasesJson
+                        },
+                    )
+                } else {
+                    dto.toEntity()
+                }
+            }
+            if (catalogDao.getMuscleGroups().isEmpty()) {
+                catalogDao.upsertMuscleGroups(seed.muscleGroups.mapIndexed { index, dto -> dto.toEntity(index) })
+            }
+            if (catalogDao.getSplits().isEmpty()) {
+                catalogDao.upsertSplits(seed.splits.map { it.toEntity() })
+            }
+            catalogDao.upsertExercises(merged)
+        }
+        settingsStore.markBundledSeedApplied(
+            seedVersionNumber = BUNDLED_CATALOG_VERSION_NUMBER,
+            versionLabel = seed.version.ifBlank { BUNDLED_CATALOG_VERSION_LABEL },
+            exerciseCount = seed.exercises.size,
         )
     }
 
@@ -423,6 +463,9 @@ class CatalogSyncEngine(
     }
 
     companion object {
+        const val BUNDLED_CATALOG_VERSION_LABEL = "2.0.0"
+        const val BUNDLED_CATALOG_VERSION_NUMBER = 3
+
         private val OWNER_REPO_REGEX = Regex("^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
         private val GITHUB_URL_REGEX = Regex("^https?://(?:www\\.)?github\\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+?)(?:\\.git)?/?$")
 

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "machine-pullover",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/machine-pullover.mp4",
+    "mp4Bytes": 129334,
+    "mp4Sha256": "286088e4a641786df6ce9a2b79e2b6b56584fd792f89360be5bf70b2a42210b5",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/machine-pullover_thumb.webp",
+    "thumbBytes": 20270,
+    "thumbSha256": "6cef425e874e60987cc4ca157758db84858607ca6eda19644be5ee476971fab3",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "chest-supported-t-bar-row",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/chest-supported-t-bar-row.mp4",
+    "mp4Bytes": 109233,
+    "mp4Sha256": "b52bd84ff6bbdae5eeef04524f63e5712d11e5913aaf49da938942acca1c1580",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/chest-supported-t-bar-row_thumb.webp",
+    "thumbBytes": 18466,
+    "thumbSha256": "093228591c3bd6284464c7677820a5d32b9574adfd18abfc9f8e979521c08224",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "landmine-t-bar-row",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/landmine-t-bar-row.mp4",
+    "mp4Bytes": 79398,
+    "mp4Sha256": "ebc273b2a86123ca62b19aff9905764d5129c469be125fb86c860fedd3e8a828",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/landmine-t-bar-row_thumb.webp",
+    "thumbBytes": 12776,
+    "thumbSha256": "d38eb827deea262ccddf37602bfd948141558c487cbb2c7893d51db4ab11ddc4",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "pendlay-barbell-row",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/pendlay-barbell-row.mp4",
+    "mp4Bytes": 115842,
+    "mp4Sha256": "eb9d1f0ae5c06a0e6df35249e911829dd79081446f914d18b020f999818dbb72",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/pendlay-barbell-row_thumb.webp",
+    "thumbBytes": 14170,
+    "thumbSha256": "e4ae4d2d13ea28e8e25a221e2490863b22d2447bc6868445d84e795ccb1fff17",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  }
+]

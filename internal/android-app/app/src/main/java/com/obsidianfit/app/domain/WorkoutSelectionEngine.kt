@@ -1,5 +1,6 @@
 package com.obsidianfit.app.domain
 
+import com.obsidianfit.app.data.model.EffortFeel
 import com.obsidianfit.app.data.model.Exercise
 import com.obsidianfit.app.data.model.ExercisePreference
 import kotlin.random.Random
@@ -8,6 +9,7 @@ enum class SessionPhase {
     BLOCK_1,
     BLOCK_TRANSITION,
     BLOCK_2,
+    BONUS,
     COMPLETED,
 }
 
@@ -22,6 +24,7 @@ data class CompletedExerciseRecord(
     val exercise: Exercise,
     val muscleGroupId: String,
     val sets: List<LoggedSetDraft>,
+    val effortFeel: EffortFeel? = null,
 )
 
 data class ActiveSessionState(
@@ -37,29 +40,54 @@ data class ActiveSessionState(
     val phase: SessionPhase,
     val currentExercise: Exercise?,
     val currentSets: List<LoggedSetDraft>,
+    val currentEffortFeel: EffortFeel? = null,
     val completedExercises: List<CompletedExerciseRecord> = emptyList(),
     val skippedInBlockIds: Set<String> = emptySet(),
     val block1CompletedCount: Int = 0,
     val block2CompletedCount: Int = 0,
+    val bonusGroupId: String? = null,
+    val bonusGroupName: String? = null,
     val requiredExpansionNote: String? = null,
 ) {
+    val isSingleMuscleFocus: Boolean
+        get() = block2GroupId.isBlank() || block2TargetCount <= 0
+
     val activeGroupId: String
-        get() = if (phase == SessionPhase.BLOCK_2) block2GroupId else block1GroupId
+        get() = when (phase) {
+            SessionPhase.BLOCK_2 -> block2GroupId
+            SessionPhase.BONUS -> bonusGroupId ?: block1GroupId
+            else -> block1GroupId
+        }
 
     val activeGroupName: String
-        get() = if (phase == SessionPhase.BLOCK_2) block2GroupName else block1GroupName
+        get() = when (phase) {
+            SessionPhase.BLOCK_2 -> block2GroupName
+            SessionPhase.BONUS -> bonusGroupName ?: block1GroupName
+            else -> block1GroupName
+        }
 
     val activeTargetCount: Int
-        get() = if (phase == SessionPhase.BLOCK_2) block2TargetCount else block1TargetCount
+        get() = when (phase) {
+            SessionPhase.BLOCK_2 -> block2TargetCount
+            SessionPhase.BONUS -> completedExercises.count { it.muscleGroupId == activeGroupId } + 1
+            else -> block1TargetCount
+        }
 
     val activeCompletedCount: Int
-        get() = if (phase == SessionPhase.BLOCK_2) block2CompletedCount else block1CompletedCount
+        get() = when (phase) {
+            SessionPhase.BLOCK_2 -> block2CompletedCount
+            SessionPhase.BONUS -> completedExercises.count { it.muscleGroupId == activeGroupId }
+            else -> block1CompletedCount
+        }
 
     val completedExerciseIds: Set<String>
         get() = completedExercises.map { it.exercise.id }.toSet()
 
     val isLastExerciseInActiveBlock: Boolean
-        get() = (activeCompletedCount + 1) >= activeTargetCount
+        get() = when (phase) {
+            SessionPhase.BONUS -> true
+            else -> (activeCompletedCount + 1) >= activeTargetCount
+        }
 }
 
 class WorkoutSelectionEngine(
@@ -85,6 +113,10 @@ class WorkoutSelectionEngine(
     }
 
     fun isCompound(exercise: Exercise): Boolean {
+        val explicit = exercise.mechanic?.trim()?.lowercase()
+        if (explicit == "compound") return true
+        if (explicit == "isolation") return false
+
         val lower = exercise.name.lowercase()
         if (ISOLATION_OVERRIDES.any { it in lower }) return false
         if (COMPOUND_KEYWORDS.any { it in lower }) return true
@@ -98,30 +130,71 @@ class WorkoutSelectionEngine(
         skippedIds: Set<String>,
         lastSessionExerciseIds: Set<String>,
         isFirstInGroup: Boolean,
+        allowRepeatRound: Boolean = false,
+        avoidExerciseId: String? = null,
+        preferredTargetMuscle: String? = null,
+        avoidEquipment: String? = null,
     ): Exercise? {
-        val groupPool = allExercises.filter {
+        val allInGroup = allExercises.filter {
             it.muscleGroupId == activeMuscleGroupId &&
                 !it.deprecated &&
-                it.preference != ExercisePreference.BANNED &&
-                it.id !in completedIds
+                it.preference != ExercisePreference.BANNED
         }
-        if (groupPool.isEmpty()) return null
+        if (allInGroup.isEmpty()) return null
+
+        val unseenPool = allInGroup.filter { it.id !in completedIds }
+        val groupPool = when {
+            unseenPool.isNotEmpty() -> unseenPool
+            allowRepeatRound -> {
+                allInGroup.filter { it.id != avoidExerciseId }.ifEmpty { allInGroup }
+            }
+            else -> return null
+        }
 
         // Primary pool excludes session-skipped exercises; fall back if pool exhausted
-        val eligible = groupPool.filter { it.id !in skippedIds }.ifEmpty { groupPool }
+        val baseEligible = groupPool.filter { it.id !in skippedIds }.ifEmpty { groupPool }
 
-        // 1. Required exercises are strictly guaranteed first
-        val pendingRequired = eligible.filter { it.preference == ExercisePreference.REQUIRED }
-        if (pendingRequired.isNotEmpty()) {
-            val requiredPool = if (isFirstInGroup) {
-                pendingRequired.filter { isCompound(it) }.ifEmpty { pendingRequired }
+        // Smart commercial-gym swap: prioritize same targetMuscle + different equipment first
+        val targetTag = preferredTargetMuscle?.takeIf { it.isNotBlank() }
+        val equipToAvoid = avoidEquipment?.takeIf { it.isNotBlank() }
+        val eligible = if (targetTag != null) {
+            val sameTargetDiffEquip = if (equipToAvoid != null) {
+                baseEligible.filter {
+                    it.targetMuscle.equals(targetTag, ignoreCase = true) &&
+                        !it.equipment.equals(equipToAvoid, ignoreCase = true) &&
+                        it.id != avoidExerciseId
+                }
             } else {
-                pendingRequired
+                emptyList()
             }
-            return requiredPool[random.nextInt(requiredPool.size)]
+            when {
+                sameTargetDiffEquip.isNotEmpty() -> sameTargetDiffEquip
+                else -> {
+                    val sameTargetAnyEquip = baseEligible.filter {
+                        it.targetMuscle.equals(targetTag, ignoreCase = true) &&
+                            it.id != avoidExerciseId
+                    }
+                    if (sameTargetAnyEquip.isNotEmpty()) sameTargetAnyEquip else baseEligible
+                }
+            }
+        } else {
+            baseEligible
         }
 
-        // 2. Weighted random sampling without replacement
+        // 1. Required exercises are strictly guaranteed first (when still unseen and not doing a targeted equipment swap)
+        if (unseenPool.isNotEmpty() && targetTag == null) {
+            val pendingRequired = eligible.filter { it.preference == ExercisePreference.REQUIRED }
+            if (pendingRequired.isNotEmpty()) {
+                val requiredPool = if (isFirstInGroup) {
+                    pendingRequired.filter { isCompound(it) }.ifEmpty { pendingRequired }
+                } else {
+                    pendingRequired
+                }
+                return requiredPool[random.nextInt(requiredPool.size)]
+            }
+        }
+
+        // 2. Weighted random sampling
         val weighted = eligible.map { exercise ->
             val baseWeight = when (exercise.preference) {
                 ExercisePreference.FAVORITE -> WEIGHT_FAVORITE

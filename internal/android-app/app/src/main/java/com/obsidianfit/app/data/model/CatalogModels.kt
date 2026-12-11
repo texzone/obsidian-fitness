@@ -67,6 +67,9 @@ data class ExerciseDto(
     val videoSha256: String? = null,
     val thumbPath: String? = null,
     val thumbSha256: String? = null,
+    val targetMuscle: String? = null,
+    val mechanic: String? = null,
+    val searchAliases: List<String> = emptyList(),
     val deprecated: Boolean = false,
 )
 
@@ -92,6 +95,7 @@ data class VideoDto(
     val url: String = "",
     val title: String = "",
     val channel: String = "",
+    val youtubeId: String? = null,
 )
 
 @Serializable
@@ -197,6 +201,37 @@ data class WorkoutSplit(
     val estimatedMinutes: Int,
 )
 
+enum class EffortFeel(val label: String, val shortLabel: String) {
+    EASY("Felt easy", "Easy"),
+    ON_TARGET("On target", "On target"),
+    HEAVY("Felt heavy", "Heavy");
+
+    companion object {
+        fun fromString(raw: String?): EffortFeel? =
+            entries.firstOrNull { it.name.equals(raw, ignoreCase = true) }
+    }
+}
+
+enum class ProgressionDirection {
+    LEVEL_UP,
+    HOLD,
+}
+
+data class ExercisePrStats(
+    val exerciseId: String,
+    val bestWeight: Double,
+    val bestSetVolume: Double,
+)
+
+data class ProgressionSuggestion(
+    val direction: ProgressionDirection,
+    val headline: String,
+    val detail: String,
+    val suggestedWeight: Double?,
+    val isPr: Boolean = false,
+    val prBadgeText: String? = null,
+)
+
 data class Exercise(
     val id: String,
     val revision: Int,
@@ -219,6 +254,9 @@ data class Exercise(
     val mediaSha256: String,
     val deprecated: Boolean,
     val preference: ExercisePreference = ExercisePreference.NEUTRAL,
+    val targetMuscle: String? = null,
+    val mechanic: String? = null,
+    val searchAliases: List<String> = emptyList(),
 )
 
 data class MuscleRecoveryStatus(
@@ -246,12 +284,39 @@ data class WorkoutHistorySummary(
     val totalExercises: Int,
     val totalSets: Int,
     val totalVolume: Double,
+    val durationMinutes: Int = ((completedAtMillis - startedAtMillis).coerceAtLeast(60_000L) / 60_000L).toInt().coerceAtLeast(1),
+)
+
+data class SessionSetDetail(
+    val setNumber: Int,
+    val weight: Double,
+    val reps: Int,
+)
+
+data class SessionExerciseDetail(
+    val exerciseId: String,
+    val exerciseName: String,
+    val muscleGroupId: String,
+    val sets: List<SessionSetDetail>,
+    val maxWeight: Double,
+    val totalVolume: Double,
+    val effortFeel: EffortFeel? = null,
+)
+
+data class SessionDetailData(
+    val summary: WorkoutHistorySummary,
+    val exercises: List<SessionExerciseDetail>,
 )
 
 data class PreviousExercisePerformance(
     val exerciseId: String,
     val sets: List<PreviousSetRecord>,
     val lastPerformedAtMillis: Long,
+    val lastEffortFeel: EffortFeel? = null,
+    val suggestedWeight: Double? = null,
+    val suggestionHeadline: String? = null,
+    val bestWeight: Double = 0.0,
+    val bestSetVolume: Double = 0.0,
 )
 
 data class PreviousSetRecord(
@@ -265,11 +330,11 @@ const val DEFAULT_SYNC_BASE_URL = "https://raw.githubusercontent.com/texzone/obs
 data class AppSettings(
     val syncManifestUrl: String = DEFAULT_SYNC_BASE_URL,
     val syncAccessToken: String = "",
-    val catalogVersionLabel: String = "1.0.0",
-    val catalogVersionNumber: Int = 1,
+    val catalogVersionLabel: String = "2.0.0",
+    val catalogVersionNumber: Int = 3,
     val catalogEtag: String = "",
     val lastSyncedAtMillis: Long = 0L,
-    val lastSyncNotes: String = "v1.0.0 bundled · 84 exercises & 84 3D loops ready offline",
+    val lastSyncNotes: String = "v2.0.0 bundled · 200 exercises & 200 3D loops ready offline",
     val weightUnit: WeightUnit = WeightUnit.LB,
     val restTimerOverrideSeconds: Int = 0,
     val weeklyCadence: WeeklyCadence = WeeklyCadence.FOUR_DAY,

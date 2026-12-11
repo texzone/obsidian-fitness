@@ -54,6 +54,9 @@ data class ExerciseEntity(
     val videoChannel: String,
     val mediaSha256: String,
     val deprecated: Boolean,
+    val targetMuscle: String = "",
+    val mechanic: String = "",
+    val searchAliasesJson: String = "[]",
 )
 
 /**
@@ -77,6 +80,7 @@ data class WorkoutSessionEntity(
     val startedAtMillis: Long,
     val completedAtMillis: Long?,
     val status: String,
+    val durationMinutes: Int = 0,
 )
 
 @Entity(
@@ -105,4 +109,16 @@ data class WorkoutSetLogEntity(
     val weight: Double,
     val reps: Int,
     val completedAtMillis: Long,
+    val effortFeel: String? = null,
+)
+
+/**
+ * Single-row crash-safe active workout draft snapshot persisted to Room whenever sets
+ * are logged or exercises advance.
+ */
+@Entity(tableName = "active_session_draft")
+data class ActiveSessionDraftEntity(
+    @PrimaryKey val id: Int = 1,
+    val payloadJson: String,
+    val updatedAtMillis: Long,
 )

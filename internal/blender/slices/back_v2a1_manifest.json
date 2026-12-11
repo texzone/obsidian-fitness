@@ -1,0 +1,62 @@
+[
+  {
+    "id": "underhand-lat-pulldown",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/underhand-lat-pulldown.mp4",
+    "mp4Bytes": 115770,
+    "mp4Sha256": "98122b4e21e61341560978ff621068f508cc5d5cc0021482cda13d44de671175",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/underhand-lat-pulldown_thumb.webp",
+    "thumbBytes": 16570,
+    "thumbSha256": "41a0633a0f03b8c404184b2b31028cf82b8958189fd62a936292fd28f0ba1044",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "single-arm-cable-lat-pulldown",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/single-arm-cable-lat-pulldown.mp4",
+    "mp4Bytes": 102789,
+    "mp4Sha256": "c468ed3175138de8263904ee91a37ed20ac46b67643eab4ab5f270b0a77bc3b8",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/single-arm-cable-lat-pulldown_thumb.webp",
+    "thumbBytes": 14074,
+    "thumbSha256": "45ad7a5fddb084988086230a2c6e1bff33a977ea769ff913d54d150a6dd761c8",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "iso-lateral-lat-pulldown-machine",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/iso-lateral-lat-pulldown-machine.mp4",
+    "mp4Bytes": 139483,
+    "mp4Sha256": "422642cb5afeb0a3315f6e29495dbc679a8f5f6beea6ef7c3eed7da47bf92ca5",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/iso-lateral-lat-pulldown-machine_thumb.webp",
+    "thumbBytes": 16278,
+    "thumbSha256": "c714e164d1dfe3b9ebdc0245a5bbe2a8f6f7171e96544a0552bd1e6ed072dc6c",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "assisted-chin-up-machine",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/assisted-chin-up-machine.mp4",
+    "mp4Bytes": 126633,
+    "mp4Sha256": "700d912bd64362b13244db74a6126dace2d50c09a3bacfce82b159b853549ae8",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/assisted-chin-up-machine_thumb.webp",
+    "thumbBytes": 18990,
+    "thumbSha256": "7d8929c848bc9c30823eae2cb9d1cf148c59eae4f4a08587159bdbcc3d97e713",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "bodyweight-pull-up",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/bodyweight-pull-up.mp4",
+    "mp4Bytes": 100556,
+    "mp4Sha256": "1d79624d74f7fb708de37a42c7f6538c7382ef34634877f5c1d4dbc8ed52ec7f",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/bodyweight-pull-up_thumb.webp",
+    "thumbBytes": 15506,
+    "thumbSha256": "a3ae3289475666b31a6643b5f63b176e6a445e620b94ca8fadea12ea6f7af01f",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  }
+]

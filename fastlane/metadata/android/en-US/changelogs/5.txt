@@ -1,0 +1,1 @@
+Expanded to 200 exercises with bundled 3D videos, target muscles, mechanics, and search aliases. Adds tap-based set entry, saved session recovery, a clock-based rest timer, progression suggestions, optional effort feedback, and calendar history with session details. Database and catalog upgrades preserve workout logs and preferences.

@@ -6,13 +6,19 @@ Authoritative sources: [Android build](../internal/android-app/app/build.gradle.
 
 ## GitHub release
 
-The app is version `1.0.0`, version code `2`, application ID `com.obsidianfit.app`, with minimum Android API level 26. The GitHub release APK is built from this source and signed locally with the original private release key. Its signing certificate matches the APK supplied with the project. This verifies signing continuity; it is not a claim of independently verified reproducible builds.
+The app is version `1.2.0`, version code `5`, application ID `com.obsidianfit.app`, with minimum Android API level 26. The bundled catalog is version `2.0.0`, catalog version number `3`, with 200 exercises and 400 media files. The GitHub release APK is built from this source and signed locally with the original private release key. Its signing certificate matches the original v1.0.0 release. This verifies signing continuity; it is not a claim of independently verified reproducible builds.
 
 Keep APK files in GitHub release assets. Keep private signing files, passwords, personal project notes, and generated build output outside Git history.
 
 Run `./gradlew testDebugUnitTest assembleRelease` from `internal/android-app` before a source release. Gradle supplies the repository root to the catalog integration tests. They serve the checked-in root catalog and media over a local test server and generate a ZIP from those same files for the import test. They do not require an original cloud workspace or a downloaded release archive.
 
-The 2026-12-10 source release passes all 18 tests, including six catalog sync tests, six workout selection tests, and six screen rendering tests. The release build and release lint checks pass. The catalog and all 168 media file checksums and byte sizes match the public manifest. The signed APK contains the 84-exercise public catalog. No physical-device install test or F-Droid build is recorded for this release.
+The v1.0.0 source release passes 18 tests. The v1.2.0 test suite has 50 tests for catalog sync, selection, progression, timers, database migration, saved sessions, media playback, UI behavior, and screen rendering. The v1.1.0 catalog fixture is checked into `app/src/test/resources/catalog-v1.1.0.json` so the upgrade test does not require an external backup file. Validation results for v1.2.0 are recorded with the GitHub release. No physical-device install test or F-Droid build is recorded.
+
+The v1.2.0 upload passes all 50 tests, the release build, and release lint checks. All 400 media file hashes and byte sizes match the root manifest and the bundled media copies. Both the remote and bundled catalog checksums match their manifests. The signed APK contains the public 200-exercise catalog and metadata license notices, and its signing certificate matches the original release.
+
+Database schema version 2 adds exercise metadata, session duration, effort feedback, and an active-session draft table. Migration from schema version 1 preserves existing preferences and workout logs. On an existing v1.1.0 database, bundled catalog loading adds the 116 new exercises while preserving user history and preferences. [Migration and upgrade tests](../internal/android-app/app/src/test/java/com/obsidianfit/app/data/local/DatabaseMigrationAndDraftTest.kt) cover both upgrade paths.
+
+The APK and catalog ZIP include the [third-party metadata notices](../LICENSES/README.md). Keep those notices with future redistributed metadata.
 
 ## Release signing
 

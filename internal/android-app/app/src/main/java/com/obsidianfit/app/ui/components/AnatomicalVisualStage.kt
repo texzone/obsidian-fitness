@@ -1,5 +1,6 @@
 package com.obsidianfit.app.ui.components
 
+import android.graphics.SurfaceTexture
 import android.view.TextureView
 import android.view.ViewGroup
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -18,6 +19,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -34,6 +37,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -56,9 +61,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
-import androidx.media3.common.MediaItem
-import androidx.media3.common.Player
-import androidx.media3.exoplayer.ExoPlayer
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import coil.compose.AsyncImage
 import com.obsidianfit.app.data.media.ExerciseThumbSource
 import com.obsidianfit.app.data.media.ExerciseVideoSource
@@ -66,6 +70,7 @@ import com.obsidianfit.app.data.media.MediaResolver
 import com.obsidianfit.app.data.model.Exercise
 import com.obsidianfit.app.ui.theme.ObsidianColors
 import com.obsidianfit.app.ui.theme.ObsidianTextStyles
+import kotlinx.coroutines.delay
 
 private val POSTERIOR_ZONES = setOf(
     "latissimus_dorsi", "rhomboids", "trapezius_middle", "trapezius_lower",
@@ -319,50 +324,107 @@ private fun BlenderVideoLoopLayer(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    var firstFrameReady by remember(videoSource) { mutableStateOf(false) }
+    val lifecycleOwner = LocalLifecycleOwner.current
 
-    Box(modifier = modifier) {
-        if (enableVideoPlayback) {
-            val exoPlayer = remember(videoSource) {
-                runCatching {
-                    ExoPlayer.Builder(context).build().apply {
-                        repeatMode = Player.REPEAT_MODE_ALL
-                        volume = 0f
-                        playWhenReady = true
-                        setMediaItem(MediaItem.fromUri(videoSource.toMediaUri()))
-                        addListener(object : Player.Listener {
-                            override fun onRenderedFirstFrame() {
-                                firstFrameReady = true
-                            }
-                        })
-                        prepare()
-                    }
-                }.getOrNull()
+    val controller = remember(enableVideoPlayback) {
+        if (!enableVideoPlayback) {
+            null
+        } else {
+            runCatching {
+                LoopVideoPlayerController(Media3LoopVideoPlayerAdapter.create(context))
+            }.getOrNull()
+        }
+    }
+
+    val firstFrameReady by (controller?.firstFrameReady?.collectAsState() ?: remember { mutableStateOf(false) })
+    val retryNonce by (controller?.pendingRetryNonce?.collectAsState() ?: remember { mutableStateOf(0) })
+
+    DisposableEffect(controller) {
+        onDispose {
+            controller?.release()
+        }
+    }
+
+    DisposableEffect(lifecycleOwner, controller) {
+        if (controller == null) {
+            onDispose { }
+        } else {
+            val observer = LifecycleEventObserver { _, event ->
+                controller.onLifecycleEvent(event)
             }
-
-            DisposableEffect(exoPlayer) {
-                onDispose {
-                    exoPlayer?.release()
-                }
-            }
-
-            if (exoPlayer != null) {
-                AndroidView(
-                    factory = { ctx ->
-                        TextureView(ctx).apply {
-                            layoutParams = ViewGroup.LayoutParams(
-                                ViewGroup.LayoutParams.MATCH_PARENT,
-                                ViewGroup.LayoutParams.MATCH_PARENT,
-                            )
-                            exoPlayer.setVideoTextureView(this)
-                        }
-                    },
-                    modifier = Modifier.fillMaxSize(),
-                )
+            lifecycleOwner.lifecycle.addObserver(observer)
+            onDispose {
+                lifecycleOwner.lifecycle.removeObserver(observer)
             }
         }
+    }
 
-        if ((!firstFrameReady || !enableVideoPlayback) && thumbSource != null) {
+    LaunchedEffect(controller, videoSource) {
+        controller?.loadSource(videoSource)
+    }
+
+    LaunchedEffect(controller, retryNonce) {
+        if (controller != null && retryNonce > 0) {
+            val backoffMs = if (retryNonce == 1) 250L else 600L
+            delay(backoffMs)
+            controller.executeRetry()
+        }
+    }
+
+    LaunchedEffect(controller, videoSource, firstFrameReady) {
+        if (controller != null && !firstFrameReady) {
+            delay(180L)
+            controller.confirmReadyFrameFallback()
+            if (!controller.firstFrameReady.value) {
+                delay(450L)
+                controller.confirmReadyFrameFallback()
+            }
+        }
+    }
+
+    Box(
+        modifier = modifier.background(Color(0xFF090C11)),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (controller != null) {
+            AndroidView(
+                factory = { ctx ->
+                    TextureView(ctx).apply {
+                        layoutParams = ViewGroup.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT,
+                            ViewGroup.LayoutParams.MATCH_PARENT,
+                        )
+                        isOpaque = false
+                        surfaceTextureListener = object : TextureView.SurfaceTextureListener {
+                            override fun onSurfaceTextureAvailable(surface: SurfaceTexture, width: Int, height: Int) {
+                                controller.onSurfaceAvailable(this@apply)
+                            }
+
+                            override fun onSurfaceTextureSizeChanged(surface: SurfaceTexture, width: Int, height: Int) = Unit
+
+                            override fun onSurfaceTextureDestroyed(surface: SurfaceTexture): Boolean {
+                                controller.detachSurface(this@apply)
+                                return true
+                            }
+
+                            override fun onSurfaceTextureUpdated(surface: SurfaceTexture) = Unit
+                        }
+                        controller.attachSurface(this)
+                    }
+                },
+                update = { view ->
+                    controller.attachSurface(view)
+                },
+                onRelease = { view ->
+                    controller.detachSurface(view)
+                },
+                modifier = Modifier
+                    .fillMaxHeight()
+                    .aspectRatio(1f),
+            )
+        }
+
+        if ((!firstFrameReady || controller == null) && thumbSource != null) {
             ExercisePosterImage(
                 thumbSource = thumbSource,
                 contentDescription = null,

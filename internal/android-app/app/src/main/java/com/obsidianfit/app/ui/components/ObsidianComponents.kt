@@ -134,6 +134,8 @@ fun ObsidianPill(
 fun RecoveryRingChip(
     status: MuscleRecoveryStatus,
     modifier: Modifier = Modifier,
+    selected: Boolean = false,
+    onClick: (() -> Unit)? = null,
 ) {
     val ringColor = when (status.state) {
         RecoveryState.FRESH -> ObsidianColors.Cyan
@@ -156,8 +158,13 @@ fun RecoveryRingChip(
         modifier = modifier
             .width(88.dp)
             .clip(RoundedCornerShape(16.dp))
-            .background(ObsidianColors.Surface1)
-            .border(1.dp, ObsidianColors.HairlineBorder, RoundedCornerShape(16.dp))
+            .background(if (selected) ObsidianColors.Cyan.copy(alpha = 0.14f) else ObsidianColors.Surface1)
+            .border(
+                1.dp,
+                if (selected) ObsidianColors.Cyan.copy(alpha = 0.75f) else ObsidianColors.HairlineBorder,
+                RoundedCornerShape(16.dp),
+            )
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .padding(horizontal = 8.dp, vertical = 10.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {

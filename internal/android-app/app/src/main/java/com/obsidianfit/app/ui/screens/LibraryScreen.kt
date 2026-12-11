@@ -100,7 +100,10 @@ fun LibraryScreen(
             val matchesQuery = q.isEmpty() ||
                 ex.name.lowercase().contains(q) ||
                 ex.equipment.lowercase().contains(q) ||
-                ex.muscleGroupId.lowercase().contains(q)
+                ex.muscleGroupId.lowercase().contains(q) ||
+                ex.targetMuscle?.lowercase()?.contains(q) == true ||
+                ex.mechanic?.lowercase()?.contains(q) == true ||
+                ex.searchAliases.any { alias -> alias.lowercase().contains(q) }
             matchesGroup && matchesPref && matchesQuery
         }
     }
@@ -156,7 +159,7 @@ fun LibraryScreen(
                     Box(modifier = Modifier.weight(1f)) {
                         if (query.isEmpty()) {
                             Text(
-                                text = "Search 84 exercises, cables, machines...",
+                                text = "Search ${exercises.size} exercises, cables, machines...",
                                 style = MaterialTheme.typography.bodyMedium.copy(color = ObsidianColors.TextTertiary),
                             )
                         }
@@ -387,6 +390,13 @@ private fun ExerciseDetailSheetContent(
             Text(text = exercise.name, style = MaterialTheme.typography.headlineMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 ObsidianPill(text = muscleGroupName, accentColor = ObsidianColors.Cyan, filled = true)
+                exercise.targetMuscle?.takeIf { it.isNotBlank() }?.let { target ->
+                    ObsidianPill(
+                        text = target.replace('-', ' ').replaceFirstChar { it.uppercase() },
+                        accentColor = ObsidianColors.Cobalt,
+                        filled = true,
+                    )
+                }
                 ObsidianPill(text = "${exercise.defaultSets} × ${exercise.repRange}", accentColor = ObsidianColors.TextSecondary)
                 ObsidianPill(text = "${exercise.restSeconds}s rest", accentColor = ObsidianColors.TextSecondary)
             }

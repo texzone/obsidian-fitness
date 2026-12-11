@@ -2409,5 +2409,12 @@
       "height": 640,
       "durationMs": 2000
     }
-  ]
+  ],
+  "appUpdate": {
+    "latestVersionCode": 5,
+    "latestVersionName": "1.2.0",
+    "apkUrl": "https://github.com/texzone/obsidian-fitness/releases/download/v1.2.0/obsidian-fit-v1.2.0.apk",
+    "apkSha256": "d2f548e4e7672654855149d39ddc4ca664a77e73ec789b8d43da8ee2e91fe2dc",
+    "notes": "Expanded to 200 exercises with bundled 3D videos, target muscles, mechanics, and search aliases. Adds tap-based set entry, saved session recovery, a clock-based rest timer, progression suggestions, optional effort feedback, and calendar history with session details. Database and catalog upgrades preserve workout logs and preferences."
+  }
 }

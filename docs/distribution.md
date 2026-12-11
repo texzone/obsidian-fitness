@@ -1,8 +1,8 @@
 # Distribution and release requirements
 
 Status: GitHub distribution; F-Droid preparation only
-Last verified: 2026-12-10
-Authoritative sources: [Android build](../internal/android-app/app/build.gradle.kts), [Android manifest](../internal/android-app/app/src/main/AndroidManifest.xml), [sync code](../internal/android-app/app/src/main/java/com/obsidianfit/app/data/sync/CatalogSyncEngine.kt), [update screen](../internal/android-app/app/src/main/java/com/obsidianfit/app/ui/screens/UpdatesHistoryScreen.kt), [sync tests](../internal/android-app/app/src/test/java/com/obsidianfit/app/data/sync/CatalogSyncEngineTest.kt), [selection tests](../internal/android-app/app/src/test/java/com/obsidianfit/app/domain/WorkoutSelectionEngineTest.kt), [F-Droid inclusion policy](https://f-droid.org/docs/Inclusion_Policy/), [F-Droid submission guide](https://f-droid.org/docs/Submitting_to_F-Droid_Quick_Start_Guide/)
+Last verified: 2026-12-11
+Authoritative sources: [Android build](../internal/android-app/app/build.gradle.kts), [Android manifest](../internal/android-app/app/src/main/AndroidManifest.xml), [sync code](../internal/android-app/app/src/main/java/com/obsidianfit/app/data/sync/CatalogSyncEngine.kt), [update screen](../internal/android-app/app/src/main/java/com/obsidianfit/app/ui/screens/UpdatesHistoryScreen.kt), [sync tests](../internal/android-app/app/src/test/java/com/obsidianfit/app/data/sync/CatalogSyncEngineTest.kt), [selection tests](../internal/android-app/app/src/test/java/com/obsidianfit/app/domain/WorkoutSelectionEngineTest.kt), [F-Droid inclusion policy](https://f-droid.org/docs/Inclusion_Policy/), [F-Droid submission guide](https://f-droid.org/docs/Submitting_to_F-Droid_Quick_Start_Guide/), [release workflow](../.github/workflows/publish-apk-update.yml), [APK publisher](../internal/scripts/publish-apk-update.py), [publisher tests](../internal/scripts/test_publish_apk_update.py)
 
 ## GitHub release
 
@@ -19,6 +19,40 @@ The v1.2.0 upload passes all 50 tests, the release build, and release lint check
 Database schema version 2 adds exercise metadata, session duration, effort feedback, and an active-session draft table. Migration from schema version 1 preserves existing preferences and workout logs. On an existing v1.1.0 database, bundled catalog loading adds the 116 new exercises while preserving user history and preferences. [Migration and upgrade tests](../internal/android-app/app/src/test/java/com/obsidianfit/app/data/local/DatabaseMigrationAndDraftTest.kt) cover both upgrade paths.
 
 The APK and catalog ZIP include the [third-party metadata notices](../LICENSES/README.md). Keep those notices with future redistributed metadata.
+
+## Publishing an APK update
+
+The root `manifest.json` contains an `appUpdate` object with `latestVersionCode`, `latestVersionName`, `apkUrl`, `apkSha256`, and `notes`. The current entry advertises the existing v1.2.0 release, version code 5. This activates update discovery in older installed versions. Version 1.2.0 does not offer itself as an update.
+
+The existing app checks the configured manifest on startup and from **Updates & History**. It saves the update entry even when the catalog version has not changed. HTTP 304 responses retain the saved notice. APK downloads verify the advertised checksum before exposing the file to Android's installer. The user taps **Install** and confirms Android's installation prompt. The first install from the app can require Android's permission to install unknown apps. Package identity and the original signing key remain unchanged for app upgrades.
+
+For each future release:
+
+1. Increase the Android `versionCode` and `versionName`. Commit the source and the corresponding Fastlane changelog.
+2. Build and test the release. Sign the APK locally with the original private key.
+3. Create a matching `v<versionName>` Git tag. Publish a stable GitHub release with exactly one signed APK attached. Use a draft while uploading its files, then publish it. `gh release create` handles this order when assets are supplied.
+4. Check the **Publish APK update notice** workflow. It checks out `main`, downloads the published APK, verifies the package name, version, original signing certificate, GitHub asset checksum, and byte size, then commits only `manifest.json` to `main`.
+
+The workflow uses [GitHub's published release event](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#release) and a repository `GITHUB_TOKEN` with contents write permission. It requires no signing secret. Publish through the GitHub UI or an authenticated CLI. Releases made by another workflow using only `GITHUB_TOKEN` do not start another release workflow under [GitHub's token event rules](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow#triggering-a-workflow-from-a-workflow); that release job must run the publisher itself or use a supported dispatch.
+
+For a release created before this workflow existed, run:
+
+```sh
+gh workflow run publish-apk-update.yml -f tag=v1.2.0
+```
+
+The workflow rejects drafts, prereleases, missing or multiple APKs, wrong package names or signing certificates, version/tag mismatches, checksum or size mismatches, downgrades, and reuse of a version code for a different APK. Repeating it for the same APK is safe and produces no extra commit. The publisher keeps catalog versions, catalog checksums, media entries, and the bundled seed manifest unchanged. The changed root manifest gets a new HTTP ETag, so an app-only release does not need a catalog version increase.
+
+The publisher uses Android SDK build-tools 35.0.0 to inspect APKs. Its local command is:
+
+```sh
+python3 internal/scripts/publish-apk-update.py \
+  --release-json /path/to/github-release.json \
+  --apk /path/to/obsidian-fit-v1.2.0.apk \
+  --sdk-root /path/to/android-sdk
+```
+
+The JSON input is the GitHub REST response from `repos/texzone/obsidian-fitness/releases/tags/v1.2.0`. The publisher reads release notes from the changelog for the APK version code, with the release name as a fallback. Run `python3 -m unittest discover -s internal/scripts -p 'test_publish_apk_update.py' -v` for publisher checks. [Catalog sync tests](../internal/android-app/app/src/test/java/com/obsidianfit/app/data/sync/CatalogSyncEngineTest.kt) cover update discovery, HTTP 304 persistence, successful APK downloads, and checksum rejection. The update activation change passes all 53 app tests and five publisher tests. The publisher also verifies the actual v1.2.0 release APK locally, and a repeat run leaves the manifest unchanged. A phone install test is still separate from these automated checks.
 
 ## Release signing
 

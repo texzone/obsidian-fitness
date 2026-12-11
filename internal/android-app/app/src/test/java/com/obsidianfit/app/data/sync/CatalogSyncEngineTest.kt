@@ -9,6 +9,7 @@ import com.obsidianfit.app.data.local.WorkoutSessionEntity
 import com.obsidianfit.app.data.local.WorkoutSetLogEntity
 import com.obsidianfit.app.data.media.MediaResolver
 import com.obsidianfit.app.data.model.ExercisePreference
+import com.obsidianfit.app.data.model.RemoteAppUpdateDto
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
@@ -49,6 +50,7 @@ class CatalogSyncEngineTest {
         settingsStore = SettingsDataStore(context)
         mediaResolver = MediaResolver(context)
         mediaResolver.syncedMediaDir.listFiles()?.forEach { it.delete() }
+        mediaResolver.appUpdatesDir.listFiles()?.forEach { it.delete() }
         syncEngine = CatalogSyncEngine(context, db.catalogDao(), settingsStore, mediaResolver)
         server = MockWebServer()
         server.start()
@@ -58,6 +60,65 @@ class CatalogSyncEngineTest {
     fun teardown() {
         db.close()
         server.shutdown()
+    }
+
+    @Test
+    fun apkUpdateIsSavedWhenTheCatalogVersionIsUnchangedAndSurvivesHttp304() = runBlocking {
+        syncEngine.ensureSeedLoaded()
+        val catalogVersion = settingsStore.getCurrentSettings().catalogVersionNumber
+        val body = """
+            {
+              "version": "2.0.0",
+              "catalogVersion": $catalogVersion,
+              "exercises": [{"id": "machine-chest-press", "name": "Chest Press", "muscleGroup": "chest"}],
+              "appUpdate": {
+                "latestVersionCode": 1000,
+                "latestVersionName": "9.9.9",
+                "apkUrl": "https://github.com/texzone/obsidian-fitness/releases/download/v9.9.9/app.apk",
+                "apkSha256": "${"a".repeat(64)}",
+                "notes": "New app version"
+              }
+            }
+        """.trimIndent()
+        server.enqueue(MockResponse().setBody(body).setHeader("ETag", "app-update-etag"))
+        assertTrue(syncEngine.syncFromRemote(server.url("/manifest.json").toString()) is SyncOutcome.Updated)
+        val settings = settingsStore.getCurrentSettings()
+        assertEquals(catalogVersion, settings.catalogVersionNumber)
+        val update = requireNotNull(settings.availableAppUpdate)
+        assertEquals(1000, update.latestVersionCode)
+        assertEquals("9.9.9", update.latestVersionName)
+        assertEquals("a".repeat(64), update.apkSha256)
+        assertEquals("New app version", update.notes)
+
+        server.enqueue(MockResponse().setResponseCode(304))
+        assertTrue(syncEngine.syncFromRemote(server.url("/manifest.json").toString()) is SyncOutcome.UpToDate)
+        assertEquals(update, settingsStore.getCurrentSettings().availableAppUpdate)
+    }
+
+    @Test
+    fun apkDownloadVerifiesTheChecksumAndStoresTheInstallFile() = runBlocking {
+        val bytes = "test APK download".toByteArray()
+        val digest = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+        val update = RemoteAppUpdateDto(1000, "9.9.9", server.url("/release/app.apk").toString(), digest)
+        server.enqueue(MockResponse().setBody(Buffer().write(bytes)))
+
+        val file = syncEngine.downloadAndVerifyApk(update, server.url("/manifest.json").toString()).getOrThrow()
+        assertEquals(File(mediaResolver.appUpdatesDir, "obsidian-fit-9.9.9.apk"), file)
+        assertTrue(file.readBytes().contentEquals(bytes))
+        val request = server.takeRequest()
+        assertEquals("/release/app.apk", request.path)
+        assertEquals(null, request.getHeader("Authorization"))
+    }
+
+    @Test
+    fun apkDownloadRejectsAnIncorrectChecksumWithoutPublishingAnInstallFile() = runBlocking {
+        val update = RemoteAppUpdateDto(1000, "9.9.9", server.url("/release/app.apk").toString(), "0".repeat(64))
+        server.enqueue(MockResponse().setBody("damaged APK"))
+
+        val result = syncEngine.downloadAndVerifyApk(update, server.url("/manifest.json").toString())
+        assertTrue(result.isFailure)
+        assertTrue(result.exceptionOrNull()?.message.orEmpty().contains("APK SHA-256 verification failed"))
+        assertTrue(mediaResolver.appUpdatesDir.listFiles().isNullOrEmpty())
     }
 
     @Test

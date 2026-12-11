@@ -1,0 +1,1 @@
+Initial public source release. Includes 84 exercises with bundled 3D videos, workout splits, exercise preferences, set logging, workout history, and catalog sync.

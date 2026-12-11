@@ -1,0 +1,122 @@
+[
+  {
+    "id": "cable-rope-triceps-pushdown",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/cable-rope-triceps-pushdown.mp4",
+    "mp4Bytes": 108267,
+    "mp4Sha256": "7b6dab0e3d413e623e89007bf92850e0471ff2095aec9c66d5f671fa6e0c48a4",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/cable-rope-triceps-pushdown_thumb.webp",
+    "thumbBytes": 18168,
+    "thumbSha256": "ac34be5bd6da1581fe7e6a9bca59bd46e5aaeb2651ee3823ce09c838c4aedf00",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "straight-bar-triceps-pushdown",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/straight-bar-triceps-pushdown.mp4",
+    "mp4Bytes": 112716,
+    "mp4Sha256": "5f49309168b8f68c5d97a1cd4387f1cfa58b55e324706a392cd8aeefb70eb976",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/straight-bar-triceps-pushdown_thumb.webp",
+    "thumbBytes": 18550,
+    "thumbSha256": "bf88b5d41d41000db78355567bc8ef4b7af7f085b33035dfbd1afd2bd4c2a9e5",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "overhead-cable-rope-triceps-extension",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/overhead-cable-rope-triceps-extension.mp4",
+    "mp4Bytes": 113077,
+    "mp4Sha256": "fbd0e7900700ff7226bfbd13039b554c5f949dc6282e0b4e7804257e0aa3947b",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/overhead-cable-rope-triceps-extension_thumb.webp",
+    "thumbBytes": 16932,
+    "thumbSha256": "ae805cf7f8eb7c89389852f19bf7c0bb9cdd4b35bcf855ba7c2cebf716188cc6",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "seated-dumbbell-overhead-triceps-extension",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/seated-dumbbell-overhead-triceps-extension.mp4",
+    "mp4Bytes": 88070,
+    "mp4Sha256": "26a6be13519962f5d2f9c74800423170a48b6037fbc2659b758fe18ca58d5db1",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/seated-dumbbell-overhead-triceps-extension_thumb.webp",
+    "thumbBytes": 11352,
+    "thumbSha256": "1a5056f6b51361f76742731f6c0f1da7dd9f0a35f126d1c284f6cdde707eb874",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "dumbbell-triceps-kickback",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/dumbbell-triceps-kickback.mp4",
+    "mp4Bytes": 102153,
+    "mp4Sha256": "4bd826c8dcdcb54a8e64913258cdae0a5d84d5cdd084ef6cba0fa3bde0dc09eb",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/dumbbell-triceps-kickback_thumb.webp",
+    "thumbBytes": 14564,
+    "thumbSha256": "028f08b3a382dcd24cc1c5afea58fe5fba6f88e4fe46b5e8e368ef0a438c1b65",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "lying-dumbbell-triceps-extension",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/lying-dumbbell-triceps-extension.mp4",
+    "mp4Bytes": 122272,
+    "mp4Sha256": "f2a90ce2a8bd7c015efcda01773520d24dbec1f00aaccd3152a8b9e11e9da054",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/lying-dumbbell-triceps-extension_thumb.webp",
+    "thumbBytes": 14516,
+    "thumbSha256": "3c429ff27399bc44b44d66709366e3b71af9d7737a21492064adf99ad1c16785",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "assisted-triceps-dip-machine",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/assisted-triceps-dip-machine.mp4",
+    "mp4Bytes": 127159,
+    "mp4Sha256": "68a7632a47b5ff7080b599114057905611482a3af4a980390bda4c23e00f426b",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/assisted-triceps-dip-machine_thumb.webp",
+    "thumbBytes": 20384,
+    "thumbSha256": "fbbceb5bd684fd693b8441719c0a16c11fbbabfdd242625bb4ecc06d154b1085",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "seated-triceps-extension-machine",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/seated-triceps-extension-machine.mp4",
+    "mp4Bytes": 107445,
+    "mp4Sha256": "05d262c6eb224ae6cb57a85a9c6a6a718374a917cd599a492e03ef3d359be817",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/seated-triceps-extension-machine_thumb.webp",
+    "thumbBytes": 20332,
+    "thumbSha256": "6f3cfa112d2d084fd401b4683a71c690086055c64dff66d0953af4c536544f4b",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "bench-triceps-dip",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/bench-triceps-dip.mp4",
+    "mp4Bytes": 111089,
+    "mp4Sha256": "7d38a3c3c070422d0adde02556c94adaebc43feafe90653a8bd866c6a69d8ce7",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/bench-triceps-dip_thumb.webp",
+    "thumbBytes": 12326,
+    "thumbSha256": "4e3538a5cd7ce80e20594983b47b467f6d5e12505c20d6d45ecb88451067c2b9",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "ez-bar-skull-crusher",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/ez-bar-skull-crusher.mp4",
+    "mp4Bytes": 128179,
+    "mp4Sha256": "ac2b69fd0020c7930065f0447078d397b429fdfdb797eb9a3df8477df74b6a87",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/ez-bar-skull-crusher_thumb.webp",
+    "thumbBytes": 13880,
+    "thumbSha256": "502cd6b65ee506b9801b38c5507be85fbcab571bc0b74f4629ddf8689c3a214d",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  }
+]

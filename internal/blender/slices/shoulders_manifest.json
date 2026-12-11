@@ -1,0 +1,122 @@
+[
+  {
+    "id": "seated-machine-shoulder-press",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/seated-machine-shoulder-press.mp4",
+    "mp4Bytes": 122030,
+    "mp4Sha256": "d252d80afbfe5476eb72bcf9853d1bd2f665d06c71d2ced75c5b9ed8a61f1715",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/seated-machine-shoulder-press_thumb.webp",
+    "thumbBytes": 19690,
+    "thumbSha256": "d40392e1caa1785c9f7f34425bcde25e70cd3c90deddf0ca80b0f1f6c6555444",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "seated-dumbbell-shoulder-press",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/seated-dumbbell-shoulder-press.mp4",
+    "mp4Bytes": 97278,
+    "mp4Sha256": "cc40575000dd493128ade51c13591afa4247b8032b03b486030a2c2addfc847b",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/seated-dumbbell-shoulder-press_thumb.webp",
+    "thumbBytes": 15294,
+    "thumbSha256": "3f67ebc51350deb2ac1953bc94e85627a1b78ff70e4832072e4bfaf35831aec7",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "arnold-dumbbell-press",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/arnold-dumbbell-press.mp4",
+    "mp4Bytes": 107872,
+    "mp4Sha256": "d1c7481460ac676259a3b433c4b5da3570bd5221d58342c8884b4636d588dcb4",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/arnold-dumbbell-press_thumb.webp",
+    "thumbBytes": 14790,
+    "thumbSha256": "ebc3ccd1083d083e19a3f37ea4651a6c0fc6c6f523dfb6a8fab7d3c340a4ea43",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "dumbbell-lateral-raise",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/dumbbell-lateral-raise.mp4",
+    "mp4Bytes": 85909,
+    "mp4Sha256": "404ff19ead576f26e5fea91ca6843b35fcf634f0b70d54d39d3412dcb8df2759",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/dumbbell-lateral-raise_thumb.webp",
+    "thumbBytes": 10796,
+    "thumbSha256": "b0a72198f88f87d46210a03fe2397aa233cd58aaaed8a427a7a6ee35a807dec8",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "cable-single-arm-lateral-raise",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/cable-single-arm-lateral-raise.mp4",
+    "mp4Bytes": 97436,
+    "mp4Sha256": "c19c1f24bed655ea7ddf573867469dec446a95fa33d9785193cfb46f66b6d7ca",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/cable-single-arm-lateral-raise_thumb.webp",
+    "thumbBytes": 20128,
+    "thumbSha256": "cd303ed9d85e34861c0b208ffbba82701baa55b5b57c1011c3a048de1cd0b8c9",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "machine-lateral-raise",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/machine-lateral-raise.mp4",
+    "mp4Bytes": 117784,
+    "mp4Sha256": "a8c14406814c2a4f45d03d82ad8056547221e04b45a5f3cda9ac87ed23514ff2",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/machine-lateral-raise_thumb.webp",
+    "thumbBytes": 18164,
+    "thumbSha256": "6d067f1231cf03a92ae12f440202df5784a8a6e0c7270c8e930f960042b716d5",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "dumbbell-front-raise",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/dumbbell-front-raise.mp4",
+    "mp4Bytes": 80163,
+    "mp4Sha256": "d3e659d12f077ee7f850335634402cbfaf92e86828e27a09a8dababe2b1c865f",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/dumbbell-front-raise_thumb.webp",
+    "thumbBytes": 11024,
+    "thumbSha256": "ca254bcac95ea4dd9d3e5dc8c6a734102a365173addbcf4512a3190bd12a0838",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "reverse-pec-deck-fly",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/reverse-pec-deck-fly.mp4",
+    "mp4Bytes": 103214,
+    "mp4Sha256": "225d35a50764d4d864c7e5df4475e7f0b45fa878c5cfc14ff6c76d9af6499a35",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/reverse-pec-deck-fly_thumb.webp",
+    "thumbBytes": 18358,
+    "thumbSha256": "916d137b83391a0ec2dd6dbf1d60cae11da71ff944f473318e763d8f7852d676",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "bent-over-dumbbell-rear-delt-fly",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/bent-over-dumbbell-rear-delt-fly.mp4",
+    "mp4Bytes": 100480,
+    "mp4Sha256": "c94cb9e48940ea774ab47d5cdb6e77e98f4fef1e5110f1c7328a3a275416ce61",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/bent-over-dumbbell-rear-delt-fly_thumb.webp",
+    "thumbBytes": 11720,
+    "thumbSha256": "9dc64b9992ade5051deb5a18fb3d4a2a243bcb909bbbf16d15f5abb9c186921b",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "smith-machine-overhead-press",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/smith-machine-overhead-press.mp4",
+    "mp4Bytes": 128380,
+    "mp4Sha256": "8294f271407841a50011fa9ae39db6315ffa8e4453bbc4009b03bcab3ee4dd53",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/smith-machine-overhead-press_thumb.webp",
+    "thumbBytes": 25306,
+    "thumbSha256": "7c5e1b70d2fa44104269d0a21fe8889315713a52d5eabe661b31be04dd537594",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  }
+]

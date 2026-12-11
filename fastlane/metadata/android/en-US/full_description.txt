@@ -1,0 +1,11 @@
+Obsidian Fit helps you plan and record workouts at a commercial gym.
+
+The app includes 84 exercises with 3D exercise videos, form cues, and reference links. The catalog and exercise media work offline from the first start.
+
+Choose a three-day or four-day training schedule. Follow complementary muscle groups and complete one group before moving to the next. Mark exercises as Required, Favorite, Disliked, or Banned to control your exercise selection.
+
+Record your sets and review your local workout history. Use rest timers and choose your weight unit.
+
+Sync catalog and media updates from a configurable remote URL, or import a catalog ZIP file. Catalog updates preserve your exercise preferences and workout logs.
+
+The app uses a dark interface and requires Android 8.0 or later.

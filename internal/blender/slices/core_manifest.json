@@ -1,0 +1,122 @@
+[
+  {
+    "id": "forearm-plank",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/forearm-plank.mp4",
+    "mp4Bytes": 63751,
+    "mp4Sha256": "dfc111edeab5ba271f609c17da63f57556178e72f92787f916a444b682028182",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/forearm-plank_thumb.webp",
+    "thumbBytes": 13110,
+    "thumbSha256": "6841a4712f7c53867bdfb0ecd23d13c942e60c5eaa8f42ae1dd4a2c125608a85",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "side-plank",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/side-plank.mp4",
+    "mp4Bytes": 84096,
+    "mp4Sha256": "80ceeb7477b978503bd56e9ccef5f66fc7dfb1703d0bdec4211be7afff6bdb9d",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/side-plank_thumb.webp",
+    "thumbBytes": 14186,
+    "thumbSha256": "6fd272ebd1b95c17e2bdb6270ffa56101a984603339d9aba8fab81478bd06bf6",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "dead-bug",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/dead-bug.mp4",
+    "mp4Bytes": 129258,
+    "mp4Sha256": "f6ab54464ba4134a29255ee972f296270162050bb96fd3fd1419fb8a38cda9e2",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/dead-bug_thumb.webp",
+    "thumbBytes": 13938,
+    "thumbSha256": "96a2658b9f64fd5774ff08657794b3e23f915451a5d19b1731d309335961ac90",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "bird-dog",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/bird-dog.mp4",
+    "mp4Bytes": 126234,
+    "mp4Sha256": "9a86a6d7e994d37dc9f9b86a5c639cac0fb9c15bb5521d8d2e7a710984337d72",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/bird-dog_thumb.webp",
+    "thumbBytes": 14872,
+    "thumbSha256": "e33dcd1896fa2cac3dfd73ffbd9ddcfe902e11e5fdcea70ed58b195a9bfc0cbe",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "kneeling-cable-crunch",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/kneeling-cable-crunch.mp4",
+    "mp4Bytes": 118133,
+    "mp4Sha256": "a0ac33880f093e64ce2d919ae48e008d56313bbe3fff9a752a12e5a2cca23469",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/kneeling-cable-crunch_thumb.webp",
+    "thumbBytes": 11596,
+    "thumbSha256": "524efa352d0f16749d6dc96253661ede73907e6d5058da7fb4e4c251f5316258",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "cable-pallof-press",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/cable-pallof-press.mp4",
+    "mp4Bytes": 92105,
+    "mp4Sha256": "b745435f876c5eaed3a91b937e8fa688637ceb51bf6e39422e18b5ae7202a9ee",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/cable-pallof-press_thumb.webp",
+    "thumbBytes": 18712,
+    "thumbSha256": "f8ca98ce42917d3b1d9c7951050d1b218a21e2de80531d09e3d01f99aad6c6d0",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "cable-woodchopper",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/cable-woodchopper.mp4",
+    "mp4Bytes": 175912,
+    "mp4Sha256": "69651422532c2c4ae560a81e3c592db1d9ce8ace465af1670f5a8ce114b028f9",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/cable-woodchopper_thumb.webp",
+    "thumbBytes": 19746,
+    "thumbSha256": "1c378576cc08fd9dbba274e408ad90b13b93194021eea4f99f5f8351712aec7d",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "ab-crunch-machine",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/ab-crunch-machine.mp4",
+    "mp4Bytes": 152284,
+    "mp4Sha256": "d37e0e4c3c4eda7c96d289640ac04ad7a544d07e13e0e23b817ad9940c74e104",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/ab-crunch-machine_thumb.webp",
+    "thumbBytes": 20542,
+    "thumbSha256": "816a78e64a58b881e06f158e21ae81da17ffecb47f9de6285581a96e59ae1fc3",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "captains-chair-knee-raise",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/captains-chair-knee-raise.mp4",
+    "mp4Bytes": 124321,
+    "mp4Sha256": "adc64821587e3de2ebf19e27069239e19433c4ff1a2c8c3149e4934897b80af3",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/captains-chair-knee-raise_thumb.webp",
+    "thumbBytes": 17262,
+    "thumbSha256": "45a271b1ec42d6876c88cf64a49ed83c5e0a20be43d1268fc8667f935476b7f4",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "bicycle-crunch",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/bicycle-crunch.mp4",
+    "mp4Bytes": 173609,
+    "mp4Sha256": "441ebe8e9deef79acdc4c54dae3edfb63a462e794ae5b1b7df813b0b6babc51a",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/bicycle-crunch_thumb.webp",
+    "thumbBytes": 14550,
+    "thumbSha256": "16c7235bff8d2db5bae2b8269cd7bbd9bd289313196a5cfad6c1260c4111ebd3",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  }
+]

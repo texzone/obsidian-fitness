@@ -1,0 +1,12 @@
+.DS_Store
+**/.gradle/
+**/.kotlin/
+**/build/
+**/local.properties
+**/signing.properties
+**/*.jks
+**/*.keystore
+**/__pycache__/
+**/*.pyc
+*.apk
+*.aab

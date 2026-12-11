@@ -1,0 +1,46 @@
+# Obsidian Fit
+
+Obsidian Fit is a native Android workout app for a commercial gym. It includes 84 exercises, 3D exercise videos, four workout splits, exercise preferences, set logs, and local workout history.
+
+[Download the Android APK](https://github.com/texzone/obsidian-fitness/releases/latest)
+
+Android 8.0 or later is required. Download the APK to your phone, open it, and allow your browser or file manager to install the app when Android asks. Keep the release signing key unchanged for future app updates.
+
+## Repository contents
+
+- `internal/android-app/`: Kotlin, Jetpack Compose, Room, and DataStore app source, bundled exercise media, Gradle wrapper, and tests.
+- `catalog.json`: Exercise catalog, workout splits, form cues, and video references.
+- `manifest.json`: Catalog and media paths, versions, byte sizes, and SHA-256 checksums.
+- `media/`: 84 MP4 exercise videos and 84 WebP images.
+- `internal/blender/`: Blender scripts and mannequin assets used to produce the exercise media. Some batch scripts retain paths from the original rendering environment.
+- `docs/`: Workout catalog guide, screenshots, and [release requirements](docs/distribution.md).
+- `fastlane/metadata/android/en-US/`: App description, screenshots, and changelog for future store submissions.
+
+## Build and test
+
+Install JDK 17 and Android SDK platform 35. Set `ANDROID_HOME` to your SDK directory, or create an untracked `internal/android-app/local.properties` with `sdk.dir` set to that directory.
+
+```sh
+cd internal/android-app
+./gradlew testDebugUnitTest
+./gradlew assembleDebug
+./gradlew assembleRelease
+```
+
+The release build produces an unsigned APK unless a private signing properties file is supplied. See [release signing](docs/distribution.md#release-signing). The debug build uses a separate application ID, `com.obsidianfit.app.debug`.
+
+## Catalog sync
+
+The app starts with the bundled catalog and media. Its default remote catalog is:
+
+```text
+https://raw.githubusercontent.com/texzone/obsidian-fitness/main/manifest.json
+```
+
+The sync code supports HTTP ETags and SHA-256 checks. Checksums detect changes or damage; this manifest has no cryptographic signature. Catalog sync preserves the separate exercise preferences and workout logs. The app also supports ZIP imports and a configurable sync URL.
+
+When you change catalog or media files, update the corresponding checksums and byte sizes in `manifest.json` and increase the catalog version. Keep the catalog and media files at these root paths so installed apps can find them.
+
+## License
+
+Project code uses the existing [Apache License 2.0](LICENSE). Preserve third-party asset notices. The F-Droid preparation notes describe the remaining asset provenance checks.

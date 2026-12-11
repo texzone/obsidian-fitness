@@ -1,0 +1,122 @@
+[
+  {
+    "id": "standing-dumbbell-bicep-curl",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/standing-dumbbell-bicep-curl.mp4",
+    "mp4Bytes": 82268,
+    "mp4Sha256": "aea141fa5ad7e3b970f5d807e2adb3277aa766fa934e0268e81f57829507b643",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/standing-dumbbell-bicep-curl_thumb.webp",
+    "thumbBytes": 11048,
+    "thumbSha256": "0907b052f722782008941a7d8469c2ea95e24c34437e31c20c5a01ccec8ee523",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "dumbbell-hammer-curl",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/dumbbell-hammer-curl.mp4",
+    "mp4Bytes": 115221,
+    "mp4Sha256": "035ff4cb33b9868645df4dac67081da7fff81ef94f55239dea9f19b62d25e482",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/dumbbell-hammer-curl_thumb.webp",
+    "thumbBytes": 11776,
+    "thumbSha256": "130d3c96d0f21cf236233b6b155ad5c429e1276ec6524fb1e2530ad37e11cb52",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "incline-dumbbell-curl",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/incline-dumbbell-curl.mp4",
+    "mp4Bytes": 101691,
+    "mp4Sha256": "6a6ec3b357d266401dfc2a45660361fb7ba1bc2a7e3a99ff5d7d53e63f3639e1",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/incline-dumbbell-curl_thumb.webp",
+    "thumbBytes": 13606,
+    "thumbSha256": "61ee94df67e3448c2b3a44a62101f9b7cc9f508096126a92c865f46294719c71",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "dumbbell-concentration-curl",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/dumbbell-concentration-curl.mp4",
+    "mp4Bytes": 108615,
+    "mp4Sha256": "0c201ad0121b6e36e522124ea8f179a2e5e2cf71c4a7ff24da076d2b07d459ef",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/dumbbell-concentration-curl_thumb.webp",
+    "thumbBytes": 13972,
+    "thumbSha256": "c9fd4bf9f663f82d7ec09d3dde9c47bc0c6ad451f5ff96f920dcaeac5f9c3fa8",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "cable-straight-bar-bicep-curl",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/cable-straight-bar-bicep-curl.mp4",
+    "mp4Bytes": 116190,
+    "mp4Sha256": "8d93919a7295f7ea677c08321b6ed317dac63f60242b1ec7db36580077622f42",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/cable-straight-bar-bicep-curl_thumb.webp",
+    "thumbBytes": 20112,
+    "thumbSha256": "adb04ff9638d5a43c26360cae1c1841e70413dfbfb14918a1697a87e5718d775",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "cable-rope-hammer-curl",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/cable-rope-hammer-curl.mp4",
+    "mp4Bytes": 115878,
+    "mp4Sha256": "fce9b98be7d851e2bbff671f5310b860665d134474ea3ef38c89527c39a05b66",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/cable-rope-hammer-curl_thumb.webp",
+    "thumbBytes": 20372,
+    "thumbSha256": "24bcf8a16242c11ea4eecef0ce436ef5c8262ef44b3403d1851514c8069d60a0",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "machine-preacher-curl",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/machine-preacher-curl.mp4",
+    "mp4Bytes": 117451,
+    "mp4Sha256": "86ad102e6a638f2e52e81eb9038d58dc806ab406f2371f9e55603202a491b5f6",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/machine-preacher-curl_thumb.webp",
+    "thumbBytes": 20992,
+    "thumbSha256": "dc0160f59330c9df248fba7aac7b3e860eddd2de8569748cd3907d2109cad4e1",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "ez-bar-preacher-curl",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/ez-bar-preacher-curl.mp4",
+    "mp4Bytes": 142391,
+    "mp4Sha256": "000daeb44ba89d32f967c9cf6e9b21bbe1df86b1b05b9a64e211e8ba26c63368",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/ez-bar-preacher-curl_thumb.webp",
+    "thumbBytes": 16044,
+    "thumbSha256": "327d537b0a416725f095d1b2a046a03fc614e1fb1cef9f682a9071b724ec3866",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "standing-ez-bar-curl",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/standing-ez-bar-curl.mp4",
+    "mp4Bytes": 120840,
+    "mp4Sha256": "e2ce8c2857a4b8e78ee195a266baa892d42702502b092898b530570eef0d7dee",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/standing-ez-bar-curl_thumb.webp",
+    "thumbBytes": 12806,
+    "thumbSha256": "a0ff1d640dbbc9e570fd2a959f9baeba1b10b24a0434cf927c92b415ff7e4285",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  },
+  {
+    "id": "single-arm-cable-curl",
+    "mp4Path": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/single-arm-cable-curl.mp4",
+    "mp4Bytes": 106421,
+    "mp4Sha256": "ec471223ea43899442a56992e5924022068a0bda1573de54e6acc742aa3dfba5",
+    "thumbPath": "/cursor/stores/bc-0ca243f5-6832-4372-945d-8bcd23218786/media/exercises/single-arm-cable-curl_thumb.webp",
+    "thumbBytes": 19658,
+    "thumbSha256": "23125f6acc8b7c38b66d315c091bb393811d1f7abb3de126c2ece298cef20be9",
+    "durationMs": 2000,
+    "width": 640,
+    "height": 640
+  }
+]
